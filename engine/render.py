@@ -18,6 +18,8 @@ with sync_playwright() as p:
     if g.evaluate('window.ERR||null'):sys.exit(g.evaluate('window.ERR'))
     S=g.evaluate('SHOTS');ids=[int(x) for x in a.shots.split(',')] if a.shots else range(len(S))
     print('total',round(sum(s['dur'] for s in S),2),'s',len(S),'shot')
+    if a.mode=='video':
+        import json;(out.parent/(out.stem+'_durasi.json')).write_text(json.dumps([[s['id'],round(s['dur']*30)/30,s['say']] for s in S],ensure_ascii=False,indent=0))
     grab=lambda i,t:base64.b64decode(g.evaluate('([i,t])=>frame(i,t)',[i,t]).split(',')[1])
     if a.mode=='stills':
         for i in ids:

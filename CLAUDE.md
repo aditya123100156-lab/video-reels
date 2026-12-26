@@ -16,6 +16,8 @@
 - `rapat.py` memotong jeda, `rapatkan_video.py` menyesuaikan video jadi tanpa menggambar ulang, `sfx.py` menerima peta waktunya.
 - Musik latar tegang yang hening sesaat sebelum momen kaget. Jangan meniru atau mengkloning suara narator kanal lain.
 
+- Sebelum MP3 ada, durasi shot ditaksir otomatis dari panjang kalimat (`timing()` di `engine/kit.js`). Hitung kata naskah dulu: 60 detik butuh sekitar 150 kata.
+
 ## Retensi
 - Detik pertama = momen paling aneh. Tanpa salam, tanpa logo.
 - Taruhannya jelas dalam ±8 detik. Jawaban ditahan sampai bagian akhir.
@@ -38,6 +40,10 @@
 - Yang diperbaiki dari Betty cuma anatomi: bahu miring dan menyatu, leher lebih pendek, bentuk lengan atas/bawah, lutut, betis, dan jari yang bertekuk per ruas.
 - Pose tangan: relax, flat, splay, grip, point, hold, edge. Tangan harus menyentuh bendanya.
 - Tokoh baru selalu diuji dengan `uji.js` berdampingan dengan Betty, lalu ditunjukkan ke pemilik kanal sebelum membuat shot.
+
+- Gaya grafis bawaan: halus. Mode `--gaya ps2` ada, tapi hanya dipakai kalau diminta.
+- Gambar harus cocok dengan kalimat: "di tengah mereka" berarti bendanya lewat di antara tokoh, bukan di depan kamera.
+- Dua tokoh berhadapan di layar tegak: kamera minimal ±4,5 m supaya keduanya utuh.
 
 ## Batas
 - Karakter, naskah, dan desain orisinal. Tidak meniru karakter atau naskah kanal lain.
