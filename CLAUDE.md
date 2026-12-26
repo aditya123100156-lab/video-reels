@@ -55,3 +55,15 @@
 - Rok saat duduk harus tertutup (`pf` di pose menutup ujungnya).
 - Lampu lorong tidak punya bayangan, jadi jangan ditaruh di dalam ruang kabin.
 - Tanda di layar jangan menutup wajah; teks di y=1395 dari 1920.
+- `render.py video` butuh `--out` berakhiran `.mp4`. Kalau penyambungan gagal, bagian yang sudah jadi ada di `NAMA_parts/`.
+
+## Gaya stickman (seri "di dunia ini...")
+- Tokoh = gambar 2D bergaris tebal di dunia 3D, memakai `engine/stick.js`. Desain sendiri: kepala kotak-bulat krem, garis ungu tua, pipi peach, hidung kecil. JANGAN meniru tokoh kanal acuan.
+- Tokoh selalu menghadap kamera (`face(cam)`), jadi kamera tidak boleh naik terlalu tinggi di atas mereka; untuk sudut dari atas, buat tokoh kecil dan jauh.
+- Kamera terbang terus dari satu hal ke hal berikutnya, potongan sesedikit mungkin, skala berubah besar (benda dekat -> orang -> dari udara).
+- Teks 1-2 kata sekali muncul (`export const gayaTeks='kata'`), kata kunci kuning.
+- Naskah 200-220 kata untuk 60-70 detik, hampir tanpa jeda.
+- Pola cerita: kalimat pembuka aneh -> satu angka pasti -> ada yang meremehkan -> naik tiga kali -> penjelasan lewat pengalaman sehari-hari -> yang meremehkan kena batunya -> kejutan terbesar di kalimat terakhir.
+- Papan, angka, dan benda besar yang terbaca supaya cerita jalan tanpa suara.
+- Fakta nyata, tokoh dan dialog rekaan: tulis itu di caption.
+- Uji tokoh: `videos/_uji-stickman`.
