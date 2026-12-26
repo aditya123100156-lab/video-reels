@@ -12,6 +12,10 @@
 - Narasi berakhir tepat di akhir video supaya kalimat terakhir langsung menyambung ke kalimat pertama.
 - `gabung.sh` mencampur narasi dan efek. File MP3 tidak ikut disimpan di repo karena repo ini publik.
 
+- Narasi harus rapat: jeda antarkalimat paling lama ±0,26 detik, jeda panjang hanya sebelum momen kaget ("putus", hantaman). Target ±2,6 kata per detik ke atas.
+- `rapat.py` memotong jeda, `rapatkan_video.py` menyesuaikan video jadi tanpa menggambar ulang, `sfx.py` menerima peta waktunya.
+- Musik latar tegang yang hening sesaat sebelum momen kaget. Jangan meniru atau mengkloning suara narator kanal lain.
+
 ## Retensi
 - Detik pertama = momen paling aneh. Tanpa salam, tanpa logo.
 - Taruhannya jelas dalam ±8 detik. Jawaban ditahan sampai bagian akhir.
