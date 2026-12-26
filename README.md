@@ -22,3 +22,6 @@ videos/001-lift-75-lantai/gabung.sh out/final.mp4 narasi.mp3 out/sfx.wav out/fin
 Render final 1080p makan sekitar 1,5 jam di mesin 2 inti tanpa GPU.
 Butuh: Python + playwright + numpy, Google Chrome, ffmpeg, font Montserrat.
 Render menyimpan satu mp4 per shot di `out/NAMA_parts/`. Untuk mengulang satu shot, hapus file shot itu lalu jalankan lagi.
+
+## Status
+- 001 `lift-75-lantai`: selesai, versi yang disetujui = narasi rapat 60,2 detik (`lift-75-lantai-cepat.mp4`).
