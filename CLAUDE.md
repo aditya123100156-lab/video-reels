@@ -32,16 +32,13 @@
 - Catat kondisi tokoh: `BETTY` bersih + topi -> `AFTER` kotor, topi lepas -> `WRAP` perban di kepala dan lengan yang sama.
 - Kalau ada klaim yang belum pasti, naskah memakai "diduga".
 
-## Anatomi (WAJIB dikerjakan sebelum video 002)
-Masukan pemilik kanal setelah video 001: anatomi manusia perlu diperbaiki. Kerjakan di `engine/character.js`:
-- Bahu: sekarang terlihat seperti bola yang ditempel. Sambungkan bahu, dada, dan lengan jadi satu permukaan.
-- Leher: terlalu panjang dan lurus. Pendekkan, beri otot yang melebar ke bahu.
-- Lengan dan kaki: terlalu seperti tabung. Beri bentuk lengan atas, siku, lengan bawah, paha, lutut, betis, pergelangan.
-- Badan: beri tulang rusuk, pinggang, dan panggul yang jelas, juga lipatan baju di siku, pinggang, dan lutut.
-- Tangan: beri ruas jari, buku jari, dan telapak yang lebih tebal; jari mengikuti bentuk benda yang dipegang.
-- Wajah dan rambut: rahang dan pipi lebih halus, rambut jangan seperti helm.
-- Gerak: berat badan pindah, bahu dan pinggul ikut berputar saat berjalan.
-- Uji dulu: gambar tampak depan, samping, belakang, duduk, jongkok, dan menggenggam. Tunjukkan ke pemilik kanal sebelum membuat shot.
+## Anatomi (mesin baru: `engine/human.js`)
+- Pakai `Human` untuk semua video mulai 002. `engine/character.js` hanya untuk video 001.
+- Badan dipahat sebagai SDF pose A, lalu digerakkan tulang: selangka, siku, puntiran lengan bawah, 15 ruas jari per tangan, ujung kaki.
+- Tinggi diatur lewat `height`, besar badan lewat `build` (0,95-1,07). Kepala sekitar 1/7 tinggi badan.
+- Berjalan lewat `walk()`: pinggul dan bahu berputar berlawanan, tumit mendarat dulu.
+- Pose tangan: relax, flat, splay, grip, point, hold, edge. Tangan harus menyentuh bendanya.
+- Tokoh baru selalu diuji dulu dengan `uji.js` (depan, samping, belakang, jalan, jongkok, tangan, wajah) dan ditunjukkan ke pemilik kanal sebelum membuat shot.
 
 ## Batas
 - Karakter, naskah, dan desain orisinal. Tidak meniru karakter atau naskah kanal lain.

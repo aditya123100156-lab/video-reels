@@ -5,7 +5,7 @@
 import argparse,base64,http.server,os,pathlib,subprocess,sys,threading,time,functools
 from playwright.sync_api import sync_playwright
 ROOT=pathlib.Path(__file__).resolve().parent.parent
-a=argparse.ArgumentParser();a.add_argument('mode');a.add_argument('video');a.add_argument('--w',type=int,default=540);a.add_argument('--fps',type=int,default=30);a.add_argument('--ms',type=int,default=4);a.add_argument('--at',default='0.5');a.add_argument('--shots');a.add_argument('--out',default='out');a.add_argument('--crf',default='18');a=a.parse_args()
+a=argparse.ArgumentParser();a.add_argument('mode');a.add_argument('video');a.add_argument('--w',type=int,default=540);a.add_argument('--fps',type=int,default=30);a.add_argument('--ms',type=int,default=4);a.add_argument('--at',default='0.5');a.add_argument('--shots');a.add_argument('--out',default='out');a.add_argument('--crf',default='18');a.add_argument('--file',default='shots.js');a=a.parse_args()
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*x):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Q,directory=str(ROOT)));threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -13,7 +13,7 @@ out=pathlib.Path(a.out).resolve();(out if a.mode=='stills' else out.parent).mkdi
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--no-sandbox'])
     g=b.new_page();g.on('console',lambda m:print('[js]',m.text[:400]) if m.type in('error','warning') and 'GPU stall' not in m.text else None);g.on('pageerror',lambda e:print('[err]',str(e)[:600]))
-    g.goto(f'http://127.0.0.1:{srv.server_port}/engine/index.html?w={a.w}&ms={a.ms}&video=/{a.video.strip("/")}')
+    g.goto(f'http://127.0.0.1:{srv.server_port}/engine/index.html?w={a.w}&ms={a.ms}&video=/{a.video.strip("/")}&file={a.file}')
     g.wait_for_function('window.READY||window.ERR',timeout=180000)
     if g.evaluate('window.ERR||null'):sys.exit(g.evaluate('window.ERR'))
     S=g.evaluate('SHOTS');ids=[int(x) for x in a.shots.split(',')] if a.shots else range(len(S))

@@ -20,7 +20,7 @@ void main(){vec3 c=texture2D(t,v).rgb;c*=mix(vec3(1.),vec3(texture2D(a,v).r),aoK
 const qs=new THREE.Scene(),qc=new THREE.OrthographicCamera(-1,1,1,-1,0,1),qm=new THREE.Mesh(new THREE.PlaneGeometry(2,2),fin);qm.frustumCulled=false;qs.add(qm);const pass=(m,rt)=>{qm.material=m;R.setRenderTarget(rt);R.render(qs,qc)};
 const O=document.createElement('canvas');O.width=W;O.height=H;const g=O.getContext('2d');const K=W/1080;
 await Promise.all(['800 60px Montserrat','900 60px Montserrat'].map(f=>document.fonts.load(f)));
-const mod=await import(q.get('video')+'/shots.js');const SH=mod.shots;let cur=null,built=null;
+const mod=await import(q.get('video')+'/'+(q.get('file')||'shots.js'));const SH=mod.shots;let cur=null,built=null;
 function build(i){if(built)built.scene.traverse(o=>{if(o.geometry&&!o.geometry.keep)o.geometry.dispose()});const s=SH[i];const sc=new THREE.Scene();sc.environment=env;sc.environmentIntensity=.35;const cam=new THREE.PerspectiveCamera(40,9/16,.05,3000);const c={scene:sc,cam,look:{ex:1,vig:.8,flash:0,sat:.98,ao:.28,aoK:1},add:(...a)=>{sc.add(...a);return a[0]}};c.update=s.make(c)||(()=>{});built=c;cur=i;return c}
 function text(s,t){g.clearRect(0,0,W,H);g.save();g.scale(K,K);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
   // teks: potongan kata, kata kunci *kuning*
