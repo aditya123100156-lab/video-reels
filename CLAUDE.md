@@ -36,10 +36,11 @@
 
 ## Karakter
 - Gaya karakter = gaya Betty (video 001): kartun halus, mata besar, wajah dan rambut sederhana, baju polos. Pemilik kanal MENOLAK gaya realistis (otot, wajah realistis, kain kusut). Jangan dicoba lagi.
-- Pakai `engine/person2.js` mulai video 002. `engine/character.js` hanya untuk video 001.
+- Pakai `engine/person2.js` untuk video baru. `engine/character.js` hanya untuk video 001.
+- Set jalan ruko siap pakai ada di `engine/set-jalan.js`.
 - Yang diperbaiki dari Betty cuma anatomi: bahu miring dan menyatu, leher lebih pendek, bentuk lengan atas/bawah, lutut, betis, dan jari yang bertekuk per ruas.
 - Pose tangan: relax, flat, splay, grip, point, hold, edge. Tangan harus menyentuh bendanya.
-- Tokoh baru selalu diuji dengan `uji.js` berdampingan dengan Betty, lalu ditunjukkan ke pemilik kanal sebelum membuat shot.
+- Tokoh baru selalu diuji dulu (depan, samping, wajah, tangan, jongkok) berdampingan dengan Betty, lalu ditunjukkan ke pemilik kanal sebelum membuat shot.
 
 - Gaya grafis bawaan: halus. Mode `--gaya ps2` ada, tapi hanya dipakai kalau diminta.
 - Gambar harus cocok dengan kalimat: "di tengah mereka" berarti bendanya lewat di antara tokoh, bukan di depan kamera.
