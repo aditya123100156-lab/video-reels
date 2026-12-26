@@ -75,3 +75,4 @@
 - Tangan tokoh jangan menutupi mata: tangan di x ±0,36 atau lebih kalau setinggi kepala.
 - Papan, kain, dan gambar datar harus `receiveShadow`, kalau tidak akan silau di tempat gelap.
 - Render ulang satu shot: hapus `NAMA_parts/NN.mp4`, lalu jalankan perintah render yang sama.
+- Lompatan pakai `lompat()` di `engine/stick.js` (ancang-ancang, ayunan tangan, kaki menekuk, mendarat meredam). Jangan pakai `sin` naik-turun: pemilik kanal bilang kaku.

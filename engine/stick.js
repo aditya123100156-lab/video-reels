@@ -75,3 +75,10 @@ export const BAJU={
 // langkah jalan 2D: kaki menapak diam di tanah
 export function langkah(d,st=.34){const F=[];for(const s of[0,1]){const q=(((d/(2*st))+s*.5)%1+1)%1;if(q<.55){F.push([lerp(st*.55,-st*.55,q/.55),0,0])}else{const k=(q-.55)/.45,e=k*k*(3-2*k);F.push([lerp(-st*.55,st*.55,e),.09*Math.sin(k*Math.PI),.5*Math.sin(k*Math.PI)*(k<.5?-1:.6)])}}const ph=d/(2*st)*6.283;return{feet:F,hip:.44+.014*Math.cos(ph*2),sw:Math.sin(ph)}}
 export const kedip=(t,o=0)=>{const k=(t+o)%2.9;return k>1&&k<1.17?1-Math.abs(k-1.085)/.085:0};
+// lompat berbobot: ancang-ancang -> melayang (gravitasi) -> mendarat. h = tinggi (meter pose), t = detik sejak mulai jongkok
+export const lamaLompat=h=>.26+2*Math.sqrt(2*h/9.8)+.34;
+export function lompat(t,h=.2){const A=.26,T=2*Math.sqrt(2*h/9.8),B=.34;const mix=(a,b,k)=>a.map((v,i)=>lerp(v,b[i],k));const bawah=[.29,.5],belakang=[.36,.42],atas=[.4,1.27],lebar=[.47,1.04];let hip=.44,y=0,sq=0,H=bawah,dy=0,ft=[0,0],tl=0,lean=0;
+  if(t>0&&t<A){const k=t/A,c=k<.72?ss(0,.72,k):1-ss(.72,1,k)*.95;hip=.44-.125*c;sq=-.09*c;dy=-.02*c;H=k<.72?mix(bawah,belakang,c):mix(belakang,lebar,ss(.72,1,k));lean=.05*c}
+  else if(t>=A&&t<A+T){const q=t-A,u=q/T;y=4*h*u*(1-u);const v=1-2*u;const tk=ss(.08,.45,u)*(1-ss(.62,.97,u));hip=.455+y;ft=[.085*tk,.055*tk];tl=.55*tk;sq=.07*Math.max(0,v)*(1-tk*.5)+.03*Math.max(0,-v);dy=-.012*v;H=u<.5?mix(lebar,atas,ss(0,.3,u)):mix(atas,lebar,ss(.55,1,u))}
+  else if(t>=A+T&&t<A+T+B){const k=(t-A-T)/B,c=k<.3?ss(0,.3,k):(1-ss(.3,1,k))*(1);hip=.44-.12*c;sq=-.1*c;dy=-.028*c;H=mix(lebar,bawah,ss(.05,.75,k));lean=.03*c}
+  const hx=.012*Math.sin(t*3);return{y,hip,squash:sq,lean,hx,feet:[[-.1,y+ft[0],-tl],[.1,y+ft[1],-tl*.7]],L:[-H[0],H[1]+y],R:[H[0],H[1]+.03+y],head:{dy,tilt:.035*Math.sin(t*4)}}}
