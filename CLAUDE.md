@@ -6,6 +6,12 @@
 3. Cek tiap shot dari gambarnya (awal, tengah, akhir), perbaiki, baru render video.
 4. Simpan kode dan aturan baru di repo ini.
 
+## Narasi
+- Durasi shot dan teks diatur di `waktu.json`, mengikuti jeda pada MP3 narasi. Gerak di dalam shot diregangkan otomatis; efek suara ikut bergeser.
+- Shot yang jadi lebih dari 4 detik dipecah dengan potongan kamera (contoh: `udara`, `kabel-numpuk`).
+- Narasi berakhir tepat di akhir video supaya kalimat terakhir langsung menyambung ke kalimat pertama.
+- `gabung.sh` mencampur narasi dan efek. File MP3 tidak ikut disimpan di repo karena repo ini publik.
+
 ## Retensi
 - Detik pertama = momen paling aneh. Tanpa salam, tanpa logo.
 - Taruhannya jelas dalam ±8 detik. Jawaban ditahan sampai bagian akhir.

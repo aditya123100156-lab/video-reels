@@ -1,6 +1,6 @@
-# Jatuh 75 Lantai (68,6 detik, 24 shot)
+# Jatuh 75 Lantai (final 66,8 detik, 24 shot)
 
-Setiap baris = satu shot.
+Setiap baris = satu shot. Angka dalam kurung = durasi rancangan; durasi final ada di `waktu.json`.
 
 1. (2,7) Perempuan ini jatuh tujuh puluh lima lantai di dalam lift.
 2. (2,6) Kabelnya putus. Remnya mati.
@@ -22,7 +22,7 @@ Setiap baris = satu shot.
 18. (4,0) Satu, udara. Lorongnya sempit, jadi udaranya kejepit di bawah lift,
 19. (2,6) dan nahan jatuhnya kayak bantal.
 20. (4,0) Dua, kabel yang putus tadi. Numpuk di dasar, jadi kayak per.
-21. (1,9) (suara hantaman)
+21. (1,9) Braaak!
 22. (4,0) Leher, punggung, dan panggulnya patah. Tapi Betty masih hidup.
 23. (3,5) Kabel yang bikin dia jatuh, malah ikut nyelamatin dia.
 24. (3,8) Rekornya belum pecah sampai sekarang. Dan pemegangnya...

@@ -5,7 +5,7 @@ Mesin video pendek 3D (9:16) yang seluruhnya dibuat dari kode: Three.js di Chrom
 | Folder | Isi |
 |---|---|
 | `engine/` | `lib.js` bentuk, material, tekstur · `character.js` karakter · `main.js` render, cahaya, teks · `render.py` perintah |
-| `videos/NNN-judul/` | `naskah.md` · `shots.js` tiap shot · `sets.js` lokasi dan benda · `sfx.py` efek suara |
+| `videos/NNN-judul/` | `naskah.md` · `shots.js` tiap shot · `sets.js` lokasi dan benda · `sfx.py` efek suara · `waktu.json` waktu narasi · `gabung.sh` campur suara |
 | `vendor/three/` | Three.js (lisensi MIT) |
 | `CLAUDE.md` | aturan kerja, dibaca sebelum bikin video baru |
 
@@ -17,7 +17,8 @@ python3 engine/render.py video videos/001-lift-75-lantai --w 540 --fps 30 --out 
 # final 1080x1920
 python3 engine/render.py video videos/001-lift-75-lantai --w 1080 --fps 30 --crf 17 --out out/final.mp4
 python3 videos/001-lift-75-lantai/sfx.py out/sfx.wav
-ffmpeg -i out/final.mp4 -i out/sfx.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k out/final-suara.mp4
+videos/001-lift-75-lantai/gabung.sh out/final.mp4 narasi.mp3 out/sfx.wav out/final-suara.mp4
 ```
+Render final 1080p makan sekitar 1,5 jam di mesin 2 inti tanpa GPU.
 Butuh: Python + playwright + numpy, Google Chrome, ffmpeg, font Montserrat.
 Render menyimpan satu mp4 per shot di `out/NAMA_parts/`. Untuk mengulang satu shot, hapus file shot itu lalu jalankan lagi.
