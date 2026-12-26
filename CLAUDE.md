@@ -32,13 +32,12 @@
 - Catat kondisi tokoh: `BETTY` bersih + topi -> `AFTER` kotor, topi lepas -> `WRAP` perban di kepala dan lengan yang sama.
 - Kalau ada klaim yang belum pasti, naskah memakai "diduga".
 
-## Anatomi (mesin baru: `engine/human.js`)
-- Pakai `Human` untuk semua video mulai 002. `engine/character.js` hanya untuk video 001.
-- Badan dipahat sebagai SDF pose A, lalu digerakkan tulang: selangka, siku, puntiran lengan bawah, 15 ruas jari per tangan, ujung kaki.
-- Tinggi diatur lewat `height`, besar badan lewat `build` (0,95-1,07). Kepala sekitar 1/7 tinggi badan.
-- Berjalan lewat `walk()`: pinggul dan bahu berputar berlawanan, tumit mendarat dulu.
+## Karakter
+- Gaya karakter = gaya Betty (video 001): kartun halus, mata besar, wajah dan rambut sederhana, baju polos. Pemilik kanal MENOLAK gaya realistis (otot, wajah realistis, kain kusut). Jangan dicoba lagi.
+- Pakai `engine/person2.js` mulai video 002. `engine/character.js` hanya untuk video 001.
+- Yang diperbaiki dari Betty cuma anatomi: bahu miring dan menyatu, leher lebih pendek, bentuk lengan atas/bawah, lutut, betis, dan jari yang bertekuk per ruas.
 - Pose tangan: relax, flat, splay, grip, point, hold, edge. Tangan harus menyentuh bendanya.
-- Tokoh baru selalu diuji dulu dengan `uji.js` (depan, samping, belakang, jalan, jongkok, tangan, wajah) dan ditunjukkan ke pemilik kanal sebelum membuat shot.
+- Tokoh baru selalu diuji dengan `uji.js` berdampingan dengan Betty, lalu ditunjukkan ke pemilik kanal sebelum membuat shot.
 
 ## Batas
 - Karakter, naskah, dan desain orisinal. Tidak meniru karakter atau naskah kanal lain.

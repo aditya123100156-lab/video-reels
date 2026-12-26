@@ -15,7 +15,7 @@
 13. Soalnya...
    -> kembali ke 1: "Orang ini baru aja diganti."
 
-Trik untuk penonton: pejalan kaki diganti (baju, jilbab, wajah) sesudah pintu lewat di shot 6. Kedua versi harus terlihat jelas supaya adil saat diputar ulang.
+Trik untuk penonton: pejalan kaki diganti (rambut, baju, wajah: PEJALAN_1 ke PEJALAN_2) sesudah pintu lewat di shot 6. Kedua versi harus terlihat jelas supaya adil saat diputar ulang.
 
 ## Sumber
 - Simons, D. J., & Levin, D. T. (1998). Failure to detect changes to people during a real-world interaction. Psychonomic Bulletin & Review, 5(4), 644-649. https://link.springer.com/article/10.3758/bf03208840

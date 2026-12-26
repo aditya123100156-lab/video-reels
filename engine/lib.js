@@ -54,9 +54,9 @@ export function frames(pts,upHint){const X=[],Z=[];let prev=upHint.clone();for(l
 // anggota badan: A->B->C mulus dengan ujung bulat; rad=[r0,r1,r2]
 export class Limb{
   constructor(mat,rings=26,seg=18){this.l=new Loft(rings,seg,mat);this.mesh=this.l.mesh;this.n=rings}
-  set(A,B,C,rad,round=.3,capA=true,capC=true,flat=1){const n=this.n,pts=[],r=[];const P0=A.clone().lerp(B,1-round),P2=B.clone().lerp(C,round);const ce=4;
+  set(A,B,C,rad,round=.3,capA=true,capC=true,flat=1,off=null){const n=this.n,pts=[],r=[];const P0=A.clone().lerp(B,1-round),P2=B.clone().lerp(C,round);const ce=4;
     for(let i=0;i<n;i++){let s=(i-ce)/(n-1-2*ce);const sc=clamp(s);let p;if(sc<.4)p=A.clone().lerp(P0,sc/.4);else if(sc>.6)p=P2.clone().lerp(C,(sc-.6)/.4);else{const t=(sc-.4)/.2;p=P0.clone().multiplyScalar((1-t)**2).addScaledVector(B,2*t*(1-t)).addScaledVector(P2,t*t)}
-      let R=sc<.5?lerp(rad[0],rad[1],sc*2):lerp(rad[1],rad[2],sc*2-1);if(rad[3])R+=rad[3]*Math.exp(-(((sc-.72)/.1)**2));
+      let R=typeof rad==='function'?rad(sc):sc<.5?lerp(rad[0],rad[1],sc*2):lerp(rad[1],rad[2],sc*2-1);if(off)p.add(off(sc));if(rad[3])R+=rad[3]*Math.exp(-(((sc-.72)/.1)**2));
       if(s<0){const k=(ce-i)/ce,a=k*Math.PI/2;if(capA)p.addScaledVector(A.clone().sub(B).normalize(),Math.sin(a)*R);R*=capA?Math.max(Math.cos(a),.001):1-k}
       if(s>1){const k=(i-(n-1-ce))/ce,a=k*Math.PI/2;if(capC)p.addScaledVector(C.clone().sub(B).normalize(),Math.sin(a)*R);R*=capC?Math.max(Math.cos(a),.001):Math.max(1-k,.001)}
       pts.push(p);r.push(R)}
