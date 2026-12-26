@@ -62,9 +62,16 @@
 - Tokoh selalu menghadap kamera (`face(cam)`), jadi kamera tidak boleh naik terlalu tinggi di atas mereka; untuk sudut dari atas, buat tokoh kecil dan jauh.
 - Kamera terbang terus dari satu hal ke hal berikutnya, potongan sesedikit mungkin, skala berubah besar (benda dekat -> orang -> dari udara).
 - Teks 1-2 kata sekali muncul (`export const gayaTeks='kata'`), kata kunci kuning.
-- Naskah 200-220 kata untuk 60-70 detik, hampir tanpa jeda.
+- Naskah Indonesia maksimal ±190 kata untuk 68 detik (200-220 kata itu hitungan bahasa Inggris). Suara dibuat sedikit lebih cepat, hampir tanpa jeda.
 - Pola cerita: kalimat pembuka aneh -> satu angka pasti -> ada yang meremehkan -> naik tiga kali -> penjelasan lewat pengalaman sehari-hari -> yang meremehkan kena batunya -> kejutan terbesar di kalimat terakhir.
 - Papan, angka, dan benda besar yang terbaca supaya cerita jalan tanpa suara.
 - Fakta nyata, tokoh dan dialog rekaan: tulis itu di caption.
 - Garis luar tipis (pemilik kanal menolak garis tebal): atur lewat `GARIS`, `WAJAH`, `KAKI` di `engine/stick.js`, jangan dinaikkan lagi.
 - Uji tokoh: `videos/_uji-stickman`.
+- Tokoh video baru memakai `datar:1`: warnanya diatur `lit(0..1)`, 0 = biru di bayangan, 1 = terang. Nilainya dihitung dari `kena()` supaya cocok dengan cahaya di tanah.
+- Kamera pakai `jalur(c,K)`, teks pakai `kata()` (keduanya di `engine/kit.js`).
+- Lembah, rumah kayu, cermin, sorot cahaya, dan salju per musim ada di `videos/003-kota-tanpa-matahari/sets.js`.
+- Benda yang disebut narasi harus sudah masuk gambar saat katanya diucapkan ("langit biru" = langit kelihatan).
+- Tangan tokoh jangan menutupi mata: tangan di x ±0,36 atau lebih kalau setinggi kepala.
+- Papan, kain, dan gambar datar harus `receiveShadow`, kalau tidak akan silau di tempat gelap.
+- Render ulang satu shot: hapus `NAMA_parts/NN.mp4`, lalu jalankan perintah render yang sama.
