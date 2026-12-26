@@ -58,7 +58,7 @@
 - `render.py video` butuh `--out` berakhiran `.mp4`. Kalau penyambungan gagal, bagian yang sudah jadi ada di `NAMA_parts/`.
 
 ## Gaya stickman (seri "di dunia ini...")
-- Tokoh = gambar 2D bergaris tebal di dunia 3D, memakai `engine/stick.js`. Desain sendiri: kepala kotak-bulat krem, garis ungu tua, pipi peach, hidung kecil. JANGAN meniru tokoh kanal acuan.
+- Tokoh = gambar 2D bergaris TIPIS di dunia 3D, memakai `engine/stick.js`. Desain sendiri: kepala kotak-bulat krem, garis ungu tua, pipi peach, hidung kecil. JANGAN meniru tokoh kanal acuan.
 - Tokoh selalu menghadap kamera (`face(cam)`), jadi kamera tidak boleh naik terlalu tinggi di atas mereka; untuk sudut dari atas, buat tokoh kecil dan jauh.
 - Kamera terbang terus dari satu hal ke hal berikutnya, potongan sesedikit mungkin, skala berubah besar (benda dekat -> orang -> dari udara).
 - Teks 1-2 kata sekali muncul (`export const gayaTeks='kata'`), kata kunci kuning.
@@ -66,4 +66,5 @@
 - Pola cerita: kalimat pembuka aneh -> satu angka pasti -> ada yang meremehkan -> naik tiga kali -> penjelasan lewat pengalaman sehari-hari -> yang meremehkan kena batunya -> kejutan terbesar di kalimat terakhir.
 - Papan, angka, dan benda besar yang terbaca supaya cerita jalan tanpa suara.
 - Fakta nyata, tokoh dan dialog rekaan: tulis itu di caption.
+- Garis luar tipis (pemilik kanal menolak garis tebal): atur lewat `GARIS`, `WAJAH`, `KAKI` di `engine/stick.js`, jangan dinaikkan lagi.
 - Uji tokoh: `videos/_uji-stickman`.
