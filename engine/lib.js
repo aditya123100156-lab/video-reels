@@ -1,6 +1,8 @@
 // Mesin dasar: bentuk SDF, tabung lentur, material, tekstur prosedural.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+// gaya grafis: 'halus' (bawaan) atau 'ps2' (poligon sedikit, tekstur kecil, resolusi rendah)
+export const PS2=new URLSearchParams(location.search).get('gaya')==='ps2';
 export const V = (x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
 export const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 export const lerp=(a,b,t)=>a+(b-a)*t;
@@ -20,7 +22,7 @@ export const sd={
   box:(p,c,h,r)=>{const x=Math.abs(p[0]-c[0])-h[0]+r,y=Math.abs(p[1]-c[1])-h[1]+r,z=Math.abs(p[2]-c[2])-h[2]+r;return Math.hypot(Math.max(x,0),Math.max(y,0),Math.max(z,0))+Math.min(Math.max(x,y,z),0)-r},
   u:(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25},
   sub:(a,b,k)=>-sd.u(-a,b,k)};
-export function sdfMesh(f,mn,mx,cell,colF){
+export function sdfMesh(f,mn,mx,cell,colF){if(PS2)cell*=cell<.004?1.45:2.15;
   const n=[0,1,2].map(i=>Math.ceil((mx[i]-mn[i])/cell)+1);const [nx,ny,nz]=n;const g=new Float32Array(nx*ny*nz);const p=[0,0,0];
   let q=0;for(let k=0;k<nz;k++)for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){p[0]=mn[0]+i*cell;p[1]=mn[1]+j*cell;p[2]=mn[2]+k*cell;g[q++]=f(p)}
   const id=(i,j,k)=>i+nx*(j+ny*k);const vi=new Int32Array(nx*ny*nz).fill(-1);const pos=[],nor=[],col=[],idx=[];const e=cell*.3;
@@ -41,7 +43,7 @@ export function sdfMesh(f,mn,mx,cell,colF){
 
 /* ---------- Loft lentur: cincin elips sepanjang jalur ---------- */
 export class Loft{
-  constructor(rings,seg,mat){this.R=rings;this.S=seg;const G=this.g=new THREE.BufferGeometry();const nv=rings*(seg+1);
+  constructor(rings,seg,mat){if(PS2&&seg>8)seg=Math.max(7,Math.round(seg*.3));this.R=rings;this.S=seg;const G=this.g=new THREE.BufferGeometry();const nv=rings*(seg+1);
     G.setAttribute('position',new THREE.BufferAttribute(new Float32Array(nv*3),3));G.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(nv*3),3));
     const uv=new Float32Array(nv*2),ix=[];for(let i=0;i<rings;i++)for(let j=0;j<=seg;j++){const q=i*(seg+1)+j;uv[q*2]=j/seg;uv[q*2+1]=i/(rings-1);if(i<rings-1&&j<seg){const a=q,b=q+1,c=q+seg+1,d=c+1;ix.push(a,c,b,b,c,d)}}
     G.setAttribute('uv',new THREE.BufferAttribute(uv,2));G.setIndex(ix);this.mesh=new THREE.Mesh(G,mat);this.mesh.castShadow=this.mesh.receiveShadow=true;this.mesh.frustumCulled=false}
@@ -53,8 +55,8 @@ export class Loft{
 export function frames(pts,upHint){const X=[],Z=[];let prev=upHint.clone();for(let i=0;i<pts.length;i++){const T=(pts[Math.min(i+1,pts.length-1)].clone().sub(pts[Math.max(i-1,0)])).normalize();const z=prev.clone().addScaledVector(T,-prev.dot(T));if(z.lengthSq()<1e-8)z.set(1,0,0).addScaledVector(T,-T.x);z.normalize();Z.push(z);X.push(z.clone().cross(T).normalize().negate());prev=z.clone()}return{X,Z}}
 // anggota badan: A->B->C mulus dengan ujung bulat; rad=[r0,r1,r2]
 export class Limb{
-  constructor(mat,rings=26,seg=18){this.l=new Loft(rings,seg,mat);this.mesh=this.l.mesh;this.n=rings}
-  set(A,B,C,rad,round=.3,capA=true,capC=true,flat=1,off=null){const n=this.n,pts=[],r=[];const P0=A.clone().lerp(B,1-round),P2=B.clone().lerp(C,round);const ce=4;
+  constructor(mat,rings=26,seg=18){this.ce=4;if(PS2){rings=rings>20?13:9;this.ce=1}this.l=new Loft(rings,seg,mat);this.mesh=this.l.mesh;this.n=rings}
+  set(A,B,C,rad,round=.3,capA=true,capC=true,flat=1,off=null){const n=this.n,pts=[],r=[];const P0=A.clone().lerp(B,1-round),P2=B.clone().lerp(C,round);const ce=this.ce;
     for(let i=0;i<n;i++){let s=(i-ce)/(n-1-2*ce);const sc=clamp(s);let p;if(sc<.4)p=A.clone().lerp(P0,sc/.4);else if(sc>.6)p=P2.clone().lerp(C,(sc-.6)/.4);else{const t=(sc-.4)/.2;p=P0.clone().multiplyScalar((1-t)**2).addScaledVector(B,2*t*(1-t)).addScaledVector(P2,t*t)}
       let R=typeof rad==='function'?rad(sc):sc<.5?lerp(rad[0],rad[1],sc*2):lerp(rad[1],rad[2],sc*2-1);if(off)p.add(off(sc));if(rad[3])R+=rad[3]*Math.exp(-(((sc-.72)/.1)**2));
       if(s<0){const k=(ce-i)/ce,a=k*Math.PI/2;if(capA)p.addScaledVector(A.clone().sub(B).normalize(),Math.sin(a)*R);R*=capA?Math.max(Math.cos(a),.001):1-k}
@@ -65,9 +67,9 @@ export class Limb{
 export function tubeOf(pts,r,mat,seg=60,rs=10){const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),seg,r,rs),mat);m.castShadow=m.receiveShadow=true;return m}
 
 /* ---------- material & tekstur ---------- */
-export const mat=(color,o={})=>new THREE.MeshPhysicalMaterial({color,roughness:.6,metalness:0,...o});
+export const mat=(color,o={})=>{if(!PS2)return new THREE.MeshPhysicalMaterial({color,roughness:.6,metalness:0,...o});const q={color};for(const k of['map','vertexColors','emissive','emissiveIntensity','transparent','opacity','side','depthWrite','alphaTest'])if(o[k]!==undefined)q[k]=o[k];return(o.metalness>.4||o.roughness<.35)?new THREE.MeshPhongMaterial({...q,shininess:40,specular:'#6a6a6a'}):new THREE.MeshLambertMaterial(q)};
 const cache={};
-export function canvasTex(key,w,h,draw,{rep,srgb=true}={}){const k=key+(rep||'');if(cache[k])return cache[k];const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;if(srgb)t.colorSpace=THREE.SRGBColorSpace;if(rep)t.repeat.set(...rep);return cache[k]=t}
+export function canvasTex(key,w,h,draw,{rep,srgb=true}={}){const k=key+(rep||'');if(cache[k])return cache[k];const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);let c2=c;if(PS2){const f=Math.max(w,h)/(key.startsWith('eye')?128:key.startsWith('L')?96:64);if(f>1){c2=document.createElement('canvas');c2.width=Math.max(4,Math.round(w/f));c2.height=Math.max(4,Math.round(h/f));const x=c2.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(c,0,0,c2.width,c2.height)}}const t=new THREE.CanvasTexture(c2);if(PS2){t.generateMipmaps=false;t.minFilter=THREE.LinearFilter}t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;if(srgb)t.colorSpace=THREE.SRGBColorSpace;if(rep)t.repeat.set(...rep);return cache[k]=t}
 const speck=(g,w,h,n,a,r)=>{for(let i=0;i<n;i++){g.fillStyle=`rgba(${r()>.5?'255,255,255':'0,0,0'},${a*r()})`;g.fillRect(r()*w,r()*h,1+r()*2,1+r()*2)}};
 export const tex={
   wood:rep=>canvasTex('wood',512,512,(g,w,h)=>{const r=rng(3);g.fillStyle='#5f3a26';g.fillRect(0,0,w,h);for(let i=0;i<260;i++){g.strokeStyle=`rgba(${r()>.5?'150,86,46':'46,20,10'},${.1+r()*.22})`;g.lineWidth=1+r()*3;const x=r()*w;g.beginPath();g.moveTo(x,0);g.bezierCurveTo(x+r()*24-12,h*.3,x+r()*24-12,h*.7,x,h);g.stroke()}},{rep}),

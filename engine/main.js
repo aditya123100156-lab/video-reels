@@ -1,9 +1,9 @@
-import {THREE,V,clamp,lerp,outExpo} from './lib.js';
+import {THREE,PS2,V,clamp,lerp,outExpo} from './lib.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 const q=new URLSearchParams(location.search);const W=+q.get('w')||1080,H=Math.round(W*16/9),MS=+(q.get('ms')||4);
-const R=new THREE.WebGLRenderer({canvas:document.getElementById('c'),preserveDrawingBuffer:true,antialias:false});R.setPixelRatio(1);R.setSize(W,H);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;R.toneMapping=THREE.NoToneMapping;R.outputColorSpace=THREE.LinearSRGBColorSpace;
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('c'),preserveDrawingBuffer:true,antialias:false});R.setPixelRatio(1);R.setSize(W,H);R.shadowMap.enabled=true;R.shadowMap.type=PS2?THREE.BasicShadowMap:THREE.PCFShadowMap;R.toneMapping=THREE.NoToneMapping;R.outputColorSpace=THREE.LinearSRGBColorSpace;
 const env=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
-const RT=new THREE.WebGLRenderTarget(W,H,{type:THREE.HalfFloatType,samples:MS});RT.depthTexture=new THREE.DepthTexture(W,H,THREE.UnsignedIntType);
+const IW=PS2?448:W,IH=PS2?796:H;const RT=new THREE.WebGLRenderTarget(IW,IH,{type:THREE.HalfFloatType,samples:PS2?0:MS});RT.depthTexture=new THREE.DepthTexture(IW,IH,THREE.UnsignedIntType);if(PS2)RT.texture.minFilter=RT.texture.magFilter=THREE.LinearFilter;
 const mk=(w,h)=>new THREE.WebGLRenderTarget(w,h,{type:THREE.HalfFloatType});const B1=mk(W>>2,H>>2),B2=mk(W>>2,H>>2),A1=mk(W>>1,H>>1),A2=mk(W>>1,H>>1);
 const VS='varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}';const sm=(fs,u)=>new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:'varying vec2 v;'+fs,uniforms:u,depthTest:false,depthWrite:false});
 const U=x=>({value:x});
@@ -17,6 +17,10 @@ gl_FragColor=vec4(clamp(1.-o/14.*2.6,0.,1.));}`,{z:U(RT.depthTexture),P:U(null),
 const fin=sm(`uniform sampler2D t,b,a;uniform float ex,vig,flash,time,sat,aoK;uniform vec3 tint;
 vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
 void main(){vec3 c=texture2D(t,v).rgb;c*=mix(vec3(1.),vec3(texture2D(a,v).r),aoK);c+=texture2D(b,v).rgb*.35;c*=ex*tint;vec2 q=v-.5;c*=1.-vig*dot(q,q)*1.5;c=aces(c*.82);float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,sat);c=pow(c,vec3(1./2.2));c=mix(c,c*c*(3.-2.*c),.22);c+=(fract(sin(dot(gl_FragCoord.xy+time*61.,vec2(12.98,78.23)))*43758.5)-.5)*.018;c=mix(c,vec3(1.),flash);gl_FragColor=vec4(c,1.);}`,{t:U(RT.texture),b:U(B1.texture),a:U(A1.texture),ex:U(1),vig:U(.8),flash:U(0),time:U(0),sat:U(1.12),aoK:U(1),tint:U(new THREE.Vector3(1,1,1))});
+const finP=sm(`uniform sampler2D t,b;uniform float ex,flash,time;uniform vec2 rs;
+float bay(vec2 p){p=mod(floor(p),4.);float a=mod(p.x,2.),b=mod(p.y,2.),c=floor(p.x/2.),d=floor(p.y/2.);float m1=a+b*2.-4.*a*b+2.*0.;float q=mod(a*2.+b*3.-a*b*4.,4.);float w=mod(c*2.+d*3.-c*d*4.,4.);return(q*4.+w)/16.;}
+vec3 px5(vec2 px){vec3 c=texture2D(t,(floor(px)+.5)/rs).rgb*ex+texture2D(b,(floor(px)+.5)/rs).rgb*.3;c=pow(clamp(c*1.02,0.,1.),vec3(1./2.2));c=mix(c,c*c*(3.-2.*c),.3);c=floor(c*31.+bay(px)*.9)/31.;return c;}
+void main(){vec2 p=v*rs-.5;vec2 f=fract(p),i=floor(p);f=smoothstep(.28,.72,f);vec3 c=mix(mix(px5(i+.5),px5(i+vec2(1.5,.5)),f.x),mix(px5(i+vec2(.5,1.5)),px5(i+1.5),f.x),f.y);c*=1.-.05*step(.5,fract(v.y*rs.y*.5));vec2 q=v-.5;c*=1.-.35*dot(q,q);gl_FragColor=vec4(mix(c,vec3(1.),flash),1.);}`,{t:U(RT.texture),b:U(B1.texture),ex:U(1),flash:U(0),time:U(0),rs:U(new THREE.Vector2(IW,IH))});
 const qs=new THREE.Scene(),qc=new THREE.OrthographicCamera(-1,1,1,-1,0,1),qm=new THREE.Mesh(new THREE.PlaneGeometry(2,2),fin);qm.frustumCulled=false;qs.add(qm);const pass=(m,rt)=>{qm.material=m;R.setRenderTarget(rt);R.render(qs,qc)};
 const O=document.createElement('canvas');O.width=W;O.height=H;const g=O.getContext('2d');const K=W/1080;
 await Promise.all(['800 60px Montserrat','900 60px Montserrat'].map(f=>document.fonts.load(f)));
@@ -28,8 +32,8 @@ function text(s,t){g.clearRect(0,0,W,H);g.save();g.scale(K,K);g.textAlign='cente
     g.translate(540,1395);g.scale(.88+.12*k,.88+.12*k);L.forEach((ws,i)=>{const full=ws.join(' ').replace(/\*/g,'').toUpperCase();let x=-g.measureText(full).width/2;const y=(i-(L.length-1)/2)*96;for(const w of ws){const hi=w.includes('*'),u=w.replace(/\*/g,'').toUpperCase();const ww=g.measureText(u+' ').width;g.textAlign='left';g.lineWidth=20;g.strokeStyle='rgba(12,9,8,.95)';g.strokeText(u,x,y);g.fillStyle=hi?'#ffd23c':'#fff';g.fillText(u,x,y);x+=ww}})}
   g.restore();if(s.hud){g.save();g.scale(K,K);s.hud(g,t*(s.base||s.dur)/s.dur);g.restore()}}
 window.frame=(i,t)=>{if(cur!==i)build(i);const s=SH[i],c=built;c.update(t*(s.base||s.dur)/s.dur,t/s.dur);c.cam.updateProjectionMatrix();c.cam.updateMatrixWorld();R.setRenderTarget(RT);R.setClearColor(0);R.clear();R.render(c.scene,c.cam);
-  ao.uniforms.P.value=c.cam.projectionMatrix;ao.uniforms.I.value=c.cam.projectionMatrixInverse;ao.uniforms.rad.value=c.look.ao;pass(ao,A1);blur.uniforms.t.value=A1.texture;blur.uniforms.d.value.set(.8/(W>>1),0);pass(blur,A2);blur.uniforms.t.value=A2.texture;blur.uniforms.d.value.set(0,.8/(H>>1));pass(blur,A1);
+  if(!PS2){ao.uniforms.P.value=c.cam.projectionMatrix;ao.uniforms.I.value=c.cam.projectionMatrixInverse;ao.uniforms.rad.value=c.look.ao;pass(ao,A1);blur.uniforms.t.value=A1.texture;blur.uniforms.d.value.set(.8/(W>>1),0);pass(blur,A2);blur.uniforms.t.value=A2.texture;blur.uniforms.d.value.set(0,.8/(H>>1));pass(blur,A1)}
   pass(bright,B1);for(const r of[1,2]){blur.uniforms.t.value=B1.texture;blur.uniforms.d.value.set(r/(W>>2),0);pass(blur,B2);blur.uniforms.t.value=B2.texture;blur.uniforms.d.value.set(0,r/(H>>2));pass(blur,B1)}
-  const u=fin.uniforms,l=c.look;u.ex.value=l.ex;u.vig.value=l.vig;u.flash.value=l.flash;u.sat.value=l.sat;u.aoK.value=l.aoK;u.time.value=(i*7.3+t)%50;if(l.tint)u.tint.value.set(...l.tint);else u.tint.value.set(1,1,1);pass(fin,null);
+  const u=fin.uniforms,l=c.look;u.ex.value=l.ex;u.vig.value=l.vig;u.flash.value=l.flash;u.sat.value=l.sat;u.aoK.value=l.aoK;u.time.value=(i*7.3+t)%50;if(l.tint)u.tint.value.set(...l.tint);else u.tint.value.set(1,1,1);if(PS2){finP.uniforms.ex.value=l.ex*(l.ps2??1);finP.uniforms.flash.value=l.flash;pass(finP,null)}else pass(fin,null);
   text(s,t);const o=document.createElement('canvas');o.width=W;o.height=H;const x=o.getContext('2d');x.drawImage(R.domElement,0,0);if(!window.NOTEXT)x.drawImage(O,0,0);return o.toDataURL('image/jpeg',.93)};
 window.SHOTS=SH.map(s=>({id:s.id,dur:s.dur,say:s.say}));window.READY=true;

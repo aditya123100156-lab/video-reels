@@ -1,6 +1,6 @@
 // Karakter v1.5: wajah, rambut, proporsi sama dengan character.js (gaya Betty), anatomi badan dan tangan diperbaiki.
 //  kepala SDF, badan loft, anggota badan IK. Semua ukuran dalam meter.
-import {THREE,V,clamp,lerp,ss,sd,sdfMesh,Loft,Limb,frames,mat,rng,fbm,noise3,canvasTex,cyl,box,brass} from './lib.js';
+import {THREE,PS2,V,clamp,lerp,ss,sd,sdfMesh,Loft,Limb,frames,mat,rng,fbm,noise3,canvasTex,cyl,box,brass} from './lib.js';
 const C=c=>new THREE.Color(c);
 function headF(o){return p=>{const ax=Math.abs(p[0]);const q=[ax,p[1],p[2]];
   let d=sd.ell(p,[0,.035,-.012],[.083,.098,.1]);
@@ -32,7 +32,7 @@ function shoeGeo(k){return once('s'+k,()=>sdfMesh(p=>{ // pergelangan di (0,0,0)
   return Math.max(d,-(p[1]+.085))},[-.06,-.1,-.075],[.06,.03,.21],.0055))}
 function eyeTex(col){return canvasTex('eye'+col,512,256,(g,w,h)=>{g.fillStyle='#f4efe9';g.fillRect(0,0,w,h);const x=w*.25,y=h/2; // menghadap +Z pada SphereGeometry: u=.25
   const R=38;const q=g.createRadialGradient(x,y,4,x,y,R);q.addColorStop(0,'#140b06');q.addColorStop(.42,'#140b06');q.addColorStop(.5,col);q.addColorStop(.85,col);q.addColorStop(1,'#1c120c');g.fillStyle=q;g.beginPath();g.ellipse(x,y,R,R,0,0,7);g.fill()})}
-const cloth=(c,dirt)=>canvasTex('cl'+c+dirt,512,512,(g,w,h)=>{g.fillStyle=c;g.fillRect(0,0,w,h);const r=rng(7);for(let i=0;i<9000;i++){g.fillStyle=`rgba(${r()>.5?'255,255,255':'0,0,0'},${.05*r()})`;g.fillRect(r()*w,r()*h,2,2)}if(dirt)for(let i=0;i<46;i++){const x=r()*w,y=r()*h,q=14+r()*60;const gr=g.createRadialGradient(x,y,0,x,y,q);gr.addColorStop(0,`rgba(18,14,12,${.2+r()*.4})`);gr.addColorStop(1,'rgba(18,14,12,0)');g.fillStyle=gr;g.fillRect(0,0,w,h)}});
+const cloth=(c,dirt)=>canvasTex('cl'+c+dirt,512,512,(g,w,h)=>{g.fillStyle=c;g.fillRect(0,0,w,h);const r=rng(7);if(PS2){for(let i=0;i<22;i++){const x=r()*w,y=r()*h;g.strokeStyle=`rgba(0,0,0,${.07+r()*.12})`;g.lineWidth=14+r()*22;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+r()*90-45,y+40,x+r()*160-80,y+70+r()*60);g.stroke()}const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,'rgba(0,0,0,.2)');q.addColorStop(.25,'rgba(0,0,0,0)');q.addColorStop(.8,'rgba(255,255,255,.08)');q.addColorStop(1,'rgba(0,0,0,.16)');g.fillStyle=q;g.fillRect(0,0,w,h)}for(let i=0;i<9000;i++){g.fillStyle=`rgba(${r()>.5?'255,255,255':'0,0,0'},${.05*r()})`;g.fillRect(r()*w,r()*h,2,2)}if(dirt)for(let i=0;i<46;i++){const x=r()*w,y=r()*h,q=14+r()*60;const gr=g.createRadialGradient(x,y,0,x,y,q);gr.addColorStop(0,`rgba(18,14,12,${.2+r()*.4})`);gr.addColorStop(1,'rgba(18,14,12,0)');g.fillStyle=gr;g.fillRect(0,0,w,h)}});
 export const profil=k=>x=>{for(let i=1;i<k.length;i++)if(x<=k[i][0]){const a=k[i-1],b=k[i],t=(x-a[0])/(b[0]-a[0]);return lerp(a[1],b[1],t*t*(3-2*t))}return k.at(-1)[1]};
 const ARM={f:profil([[0,.043],[.13,.0465],[.3,.0385],[.46,.0345],[.54,.0345],[.66,.0365],[.9,.0245],[1,.0215]]),m:profil([[0,.054],[.13,.0595],[.3,.0505],[.46,.0425],[.54,.0425],[.66,.0465],[.9,.0315],[1,.0272]])};
 const LEG={f:profil([[0,.077],[.2,.0715],[.44,.0475],[.5,.0475],[.56,.044],[.68,.0495],[.9,.0295],[1,.0285]]),m:profil([[0,.09],[.2,.085],[.44,.0655],[.5,.066],[.58,.0625],[.7,.0625],[.92,.054],[1,.055]])};
@@ -49,8 +49,8 @@ export class Person{
     const fz=this.fz=(x,y)=>{let z=.14;for(let i=0;i<40;i++){const d=F([x,y,z]);if(d<.0004)break;z-=d*.7}return z};
     // mata
     this.eyes=[];const ey=mat('#fff',{map:eyeTex(o.iris),roughness:.08,clearcoat:1,clearcoatRoughness:.03});const lidM=mat(sk.clone().multiplyScalar(.93),{roughness:.55}),lash=mat('#1a0f0a',{roughness:.7});
-    for(const s of[-1,1]){const e=new THREE.Group();e.position.set(s*.0345,.0125,.0665);e.scale.setScalar(f?1.12:1);const R=.0212;const b=new THREE.Mesh(new THREE.SphereGeometry(R,32,24),ey);b.rotation.y=0;const bb=new THREE.Group();bb.add(b);
-      e.add(bb);const mk=(up)=>{const L=new THREE.Group();const g=new THREE.Mesh(new THREE.SphereGeometry(R*1.075,28,14,0,Math.PI*2,0,Math.PI/2),lidM);L.add(g);const t=new THREE.Mesh(new THREE.TorusGeometry(R*1.085,up?(f?.0019:.0011):.0006,8,30,Math.PI),up?lash:lidM);t.rotation.x=Math.PI/2;L.add(t);if(!up)L.scale.y=-1;return L};
+    for(const s of[-1,1]){const e=new THREE.Group();e.position.set(s*.0345,.0125,.0665);e.scale.setScalar(f?1.12:1);const R=.0212;const b=new THREE.Mesh(new THREE.SphereGeometry(R,PS2?12:32,PS2?9:24),ey);b.rotation.y=0;const bb=new THREE.Group();bb.add(b);
+      e.add(bb);const mk=(up)=>{const L=new THREE.Group();const g=new THREE.Mesh(new THREE.SphereGeometry(R*1.075,PS2?10:28,PS2?5:14,0,Math.PI*2,0,Math.PI/2),lidM);L.add(g);const t=new THREE.Mesh(new THREE.TorusGeometry(R*1.085,up?(f?.0019:.0011):.0006,8,30,Math.PI),up?lash:lidM);t.rotation.x=Math.PI/2;L.add(t);if(!up)L.scale.y=-1;return L};
       const u=mk(1),l=mk(0);e.add(u,l);H.add(e);this.eyes.push({bb,u,l,s})}
     // alis, bibir
     const br=mat(C(o.hair).multiplyScalar(.75),{roughness:.9});this.brows=[-1,1].map(s=>{const L=new Limb(br,16,8);H.add(L.mesh);return{L,s}});
