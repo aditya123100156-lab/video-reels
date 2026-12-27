@@ -76,3 +76,5 @@
 - Papan, kain, dan gambar datar harus `receiveShadow`, kalau tidak akan silau di tempat gelap.
 - Render ulang satu shot: hapus `NAMA_parts/NN.mp4`, lalu jalankan perintah render yang sama.
 - Lompatan pakai `lompat()` di `engine/stick.js` (ancang-ancang, ayunan tangan, kaki menekuk, mendarat meredam). Jangan pakai `sin` naik-turun: pemilik kanal bilang kaku.
+- Video 004 (`videos/004-segenggam-beras`): kampung malam, kaleng jimpitan, kursi roda, warung, dan aliran beras jadi koin ada di `sets.js`. Video 003 dihentikan sementara oleh pemilik kanal, jangan dihapus.
+- Tokoh difabel digambar sebagai orang yang mampu, bukan dikasihani. Kaki di pijakan, tangan memegang benda, wajah tidak tertutup benda.
