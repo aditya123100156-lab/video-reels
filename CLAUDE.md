@@ -104,3 +104,4 @@
 - `shots-8detik.js` = versi 8 detik satu adegan (`--file shots-8detik.js`), permintaan pemilik kanal. Narasi harus berekspresi: petunjuk gaya dan tanda ekspresi ditulis di naskah.
 - Tujuan uangnya: KEPERLUAN penyandang disabilitas (kursi roda, tongkat putih, kruk, alat bantu dengar), bukan sekadar uang diserahkan.
 - Versi 8 detik TANPA subtitle, caption, atau label di layar (permintaan pemilik kanal): `export const tanpaTeks=true`.
+- `shots-evolusi.js` = versi pilihan terbaru: evolusi beras -> sekarung -> uang -> keperluan disabilitas, 10,5 detik, tanpa teks. Benda utama selalu di tengah layar; bentuk baru harus tampil jelas minimal 0,7 detik sebelum berubah lagi; asap tipis saja.
