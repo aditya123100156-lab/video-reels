@@ -92,7 +92,12 @@
 - Video ilustrasi cukup ±30 detik dan langsung ke inti (permintaan pemilik kanal). `shots.js` = versi pendek, `shots-panjang.js` = versi panjang.
 - Tanpa `waktu.json`, `shots.js` 004 memakai durasi shot apa adanya; kalau ada, mengikuti narasi.
 
-## Teknik grafis (engine/alam.js + kampung.js), diminta pemilik kanal
+## Teknik grafis = STANDAR SEMUA VIDEO BERIKUTNYA (permintaan pemilik kanal)
+Enam teknik ini wajib dipasang di setiap video baru, tanpa perlu diminta lagi: noise displacement / procedural modelling, instanced foliage, PBR materials, shadow mapping, water shader, volumetric light.
+- Set kampung: panggil `kampung()`, keenamnya langsung terpasang.
+- Set baru: ambil fungsinya dari `engine/alam.js`, lalu tiru pemasangan di akhir `engine/kampung.js` (bayangan 4096, `c.sebelum` untuk pantulan air, `c.vol` untuk cahaya volumetrik). `sungaiX`, `tinggi`, dan `tanahGeo` khusus bentuk kampung, jadi buat versi sendiri untuk tempat lain.
+- Kalau tempatnya tidak punya tanaman atau air (misalnya dalam ruangan), jangan dipaksakan: cukup teknik yang masuk akal, dan sebutkan ke pemilik kanal mana yang tidak dipakai.
+- Cek sebelum render: enam teknik terlihat di gambar, wajah tidak pucat karena kabut, garis tokoh tetap tipis.
 - Noise displacement: `kerut()`, `batu()`, `tinggi()` (tanah + alur sungai), genteng `detail:1`.
 - Foliage instan: rumput 42 ribu helai, bunga, daun kartu; bergoyang lewat `angin()`.
 - PBR: `timbul(mat,kuat,[halus,kasar])` membuat normal map dan roughness map dari tekstur; peta lingkungan dari langit.
