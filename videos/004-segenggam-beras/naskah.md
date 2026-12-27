@@ -1,6 +1,6 @@
 # 004: Segenggam Beras (landscape 16:9)
 
-Status: pratinjau dengan efek suara, menunggu persetujuan. Sekitar 80 detik.
+Status: pratinjau dengan efek suara, menunggu persetujuan. Sekitar 73 detik.
 
 ## Naskah
 Segenggam beras ini bisa berubah jadi uang, dan sampai ke tangan orang yang membutuhkan.
@@ -27,8 +27,6 @@ Bulan ini, buat Raka. Dia pakai kursi roda, kopinya paling enak sekampung, tapi 
 
 Besoknya, Pak RT dan Bu Rini mengantar uangnya sendiri, langsung ke tangan Raka.
 
-Di Al-Qur'an, sedekah diibaratkan sebutir biji yang tumbuh jadi tujuh tangkai, tiap tangkai seratus biji.
-
 Bayangkan, tiap butir beras tadi berubah jadi pahala, dan pahalanya sampai sebagai uang di tangan Raka.
 
 Warungnya buka. Pelanggan pertamanya? Pak Joko.
@@ -45,7 +43,6 @@ Malamnya, ronda lewat lagi. Kaleng yang paling penuh, justru ada di depan warung
 - Dijual untuk keperluan desa: https://etheses.iainkediri.ac.id/14683/2/20105044_BAB%20I.pdf
 - Diserahkan ke bendahara, masuk kas warga, dipakai untuk santunan: https://etheses.iainkediri.ac.id/9039/2/931341715_bab1.pdf
 - Dilaporkan di rapat RT bulanan: https://mojok.co/liputan/harian/jimpitan-dicap-pungli-padahal-tabungan-sosial-warga/
-- Al-Baqarah 261: https://quran.nu.or.id/al-baqarah/261
 
 ## Catatan
 - Tokoh dan kampung rekaan. Tiap kampung punya aturan sendiri; alur di video menggabungkan praktik beberapa kampung.

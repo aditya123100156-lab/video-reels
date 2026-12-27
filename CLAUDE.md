@@ -86,3 +86,4 @@
 - Kamera jangan lewat di x umbul-umbul (tiang di x = -28+9,6j) pada tinggi 3-5 m.
 - Orang yang disebut narasi harus ada di gambar.
 - 960x540 butuh sekitar 1 detik per gambar.
+- Video 004 tanpa penjelasan ayat atau Al-Qur'an (permintaan pemilik kanal). Kata "pahala" tetap dipakai sebagai gambaran.
