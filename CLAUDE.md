@@ -102,3 +102,5 @@
 - Kabut lampu jangan sampai memucatkan wajah (kl sekitar 0,013).
 - 960x540 sekitar 1,5-2 detik per gambar.
 - `shots-8detik.js` = versi 8 detik satu adegan (`--file shots-8detik.js`), permintaan pemilik kanal. Narasi harus berekspresi: petunjuk gaya dan tanda ekspresi ditulis di naskah.
+- Tujuan uangnya: KEPERLUAN penyandang disabilitas (kursi roda, tongkat putih, kruk, alat bantu dengar), bukan sekadar uang diserahkan.
+- Versi 8 detik TANPA subtitle, caption, atau label di layar (permintaan pemilik kanal): `export const tanpaTeks=true`.
