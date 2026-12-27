@@ -5,7 +5,7 @@ Status: pratinjau dengan efek suara, menunggu persetujuan. Sekitar 73 detik.
 ## Naskah
 Segenggam beras ini bisa berubah jadi uang, dan sampai ke tangan orang yang membutuhkan.
 
-Namanya jimpitan. Di banyak kampung di Jawa, tiap rumah menaruh sedikit beras di kaleng, di depan rumahnya.
+Namanya sedekah beras. Di kampung ini, tiap rumah menaruh sedikit beras di kaleng, di depan rumahnya.
 
 "Segenggam doang, buat apa?" kata Pak Joko.
 
@@ -38,7 +38,7 @@ Malamnya, ronda lewat lagi. Kaleng yang paling penuh, justru ada di depan warung
 ## Alur
 1 dikumpulkan peronda, 2 ditimbang dan dicatat, 3 dijual, 4 disimpan bendahara, 5 diputuskan di rapat, 6 diantar ke Raka.
 
-## Sumber
+## Sumber (praktik nyata yang jadi inspirasi, tidak disebut di video)
 - Peronda mengambil dari rumah ke rumah, beras utuh = ronda tidak jalan: https://jurnal.stkippgriponorogo.ac.id/index.php/DIWANGKARA/article/download/104/118
 - Dijual untuk keperluan desa: https://etheses.iainkediri.ac.id/14683/2/20105044_BAB%20I.pdf
 - Diserahkan ke bendahara, masuk kas warga, dipakai untuk santunan: https://etheses.iainkediri.ac.id/9039/2/931341715_bab1.pdf

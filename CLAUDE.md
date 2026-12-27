@@ -87,3 +87,4 @@
 - Orang yang disebut narasi harus ada di gambar.
 - 960x540 butuh sekitar 1 detik per gambar.
 - Video 004 tanpa penjelasan ayat atau Al-Qur'an (permintaan pemilik kanal). Kata "pahala" tetap dipakai sebagai gambaran.
+- Video 004: di naskah dan layar jangan sebut "jimpitan" atau "Jawa" (permintaan pemilik kanal). Pakai "sedekah beras" dan "di kampung ini".
