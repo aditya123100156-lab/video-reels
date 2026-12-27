@@ -1,8 +1,10 @@
 # 004: Segenggam Beras (ilustrasi pendek, landscape)
 
-Status: pratinjau dengan efek suara. Sekitar 29 detik. Versi panjang: naskah-panjang.md dan shots-panjang.js.
+Status: pratinjau dengan efek suara. Sekitar 32 detik. Versi panjang: naskah-panjang.md dan shots-panjang.js.
 
 ## Naskah
+Di kampung ini, ada kebiasaan kecil yang berarti besar.
+
 Segenggam beras, kelihatannya sedikit.
 
 Tapi kalau dikumpulkan dari rumah ke rumah,

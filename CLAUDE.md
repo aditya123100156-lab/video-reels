@@ -91,3 +91,14 @@
 - Video landscape: tutup dengan kalimat UTUH dan jeda sebentar. Kalimat menggantung (loop) hanya untuk video tegak Reels/Shorts.
 - Video ilustrasi cukup ±30 detik dan langsung ke inti (permintaan pemilik kanal). `shots.js` = versi pendek, `shots-panjang.js` = versi panjang.
 - Tanpa `waktu.json`, `shots.js` 004 memakai durasi shot apa adanya; kalau ada, mengikuti narasi.
+
+## Teknik grafis (engine/alam.js + kampung.js), diminta pemilik kanal
+- Noise displacement: `kerut()`, `batu()`, `tinggi()` (tanah + alur sungai), genteng `detail:1`.
+- Foliage instan: rumput 42 ribu helai, bunga, daun kartu; bergoyang lewat `angin()`.
+- PBR: `timbul(mat,kuat,[halus,kasar])` membuat normal map dan roughness map dari tekstur; peta lingkungan dari langit.
+- Shadow mapping 4096 PCF, dipakai juga oleh air dan cahaya volumetrik.
+- Air: `bahanAir()` + `pemantul()` (pantulan planar). Sungai di x=`sungaiX(z)`, genangan di jalan.
+- Cahaya volumetrik: `c.vol` (matahari lewat shadow map, lampu analitik). `vol` di opsi `kampung()` untuk menebalkan, `arah` untuk matahari dari belakang.
+- Kabut lampu jangan sampai memucatkan wajah (kl sekitar 0,013).
+- 960x540 sekitar 1,5-2 detik per gambar.
+- `shots-8detik.js` = versi 8 detik satu adegan (`--file shots-8detik.js`), permintaan pemilik kanal. Narasi harus berekspresi: petunjuk gaya dan tanda ekspresi ditulis di naskah.

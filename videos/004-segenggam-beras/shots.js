@@ -18,6 +18,10 @@ const kotak=c=>{const G=new THREE.Group(),w=mt('#c98a4a');G.add(box(.44,.03,.24,
 const KX=X.SARI+1.75,KZ=-.2,KY=1.07;
 const RX=X.RAKA+.4;
 
+/* pembuka: sungai, jembatan, sorot matahari dari balik pohon */
+shot('kampung',3.6,'Di *kampung* ini, ada kebiasaan *kecil* yang berarti *besar.*',{amb:'siang',sfx:[[0,'sungai',.8],[.4,'wus',.3]]},c=>{const D=kampung(c,'pagi',{x:20,arah:[-.42,.5,-.76],vol:2.6});const d=orang(c,'DIDI',0,2.0),o=orang(c,'SARI',0,1.6);const j=jalur(c,[[0,[21.15,.12,-.9],[20.2,.35,-9],48],[.42,[21.3,.95,3.0],[20.6,.9,-7],50],[1,[20.9,2.35,6.9],[20.4,1.25,-3],52]]);
+  return(t,u)=>{j(u);D.t(t);const xo=18.1+t*1.15,xd=17.1+t*1.15;o.group.position.x=xo;d.group.position.x=xd;o.lit(.88);d.lit(.88);o.pose({...jalan(xo),mouth:'senyum',blink:kedip(t)});d.pose({...jalan(xd),mouth:'ketawa',eyes:'senang',open:.5});semua(c,o,d)}});
+
 shot('segenggam',3.2,'*Segenggam* *beras,* kelihatannya *sedikit.*',{amb:'siang',sfx:[[.2,'tuang',.9],[2.4,'tok',.4]]},c=>{const D=kampung(c,'siang',{x:KX});const s=orang(c,'SARI',KX-.52,.12);const al=aliran(c,140);const j=jalur(c,[[0,[KX+.1,1.42,1.35],[KX-.08,1.18,-.2],40],[.5,[KX+.12,1.4,2.0],[KX-.12,1.16,-.2],41],[1,[KX+.5,1.45,3.3],[KX-.15,1.2,-.2],42]]);
   return(t,u)=>{j(u);D.t(t);const up=ss(1.9,2.4,t);s.pose({...id(t),turn:.5*(1-up),R:[lerp(.52,.27,up),lerp(1.33,.5,up)],eR:lerp(.7,1,up),L:[-.25,.55],look:[.6*(1-up),up?0:-.4],mouth:up>.5?'ketawa':'senyum',open:.5,eyes:t>2.6?'senang':'buka'});semua(c,s);al(t,tangan(s,[.52,1.3],.02),V(KX,KY+.12,KZ),deras,{jatuh:.15,lama:1.5,...TIDAK})}});
 

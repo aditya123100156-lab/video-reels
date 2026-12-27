@@ -24,6 +24,11 @@ def F(n):
         for i,f in enumerate([1047,1319,1568,2093,2637,3136]):
             x=nada(f,.9,(1,.2),5);p=int(i*.07*SR);o[p:p+len(x)]+=x
         return nrm(o)
+    if n=='sungai':
+        d=3.9;t=T(d);x=bp(nz(d),300,2600)*.35*(1+.3*np.sin(2*np.pi*.7*t))
+        for _ in range(170):
+            l=.045;q=T(l);f=rs.uniform(450,1500);i=int(rs.uniform(0,d-l)*SR);x[i:i+len(q)]+=np.sin(2*np.pi*(f*q+5000*q*q))*np.sin(np.pi*q/l)*rs.uniform(.1,.5)
+        return nrm(x)*env(d,.05,.9)
     if n=='wus':d=.8;return nrm(bp(nz(d),300,2500))*np.sin(np.pi*T(d)/d)**2
     if n=='pop':d=.13;t=T(d);return np.sin(2*np.pi*(420*t+2600*t*t))*np.exp(-t*26)
     if n in('klik','tok'):return nrm(nada(900 if n=='klik' else 520,.12,(1,.5,.3),45)+.4*bp(nz(.12),1500,6000)*np.exp(-T(.12)*90))
@@ -69,7 +74,7 @@ def F(n):
         return nrm(o)
     if n=='tumbuh':d=1.1;t=T(d);return nrm(np.sin(2*np.pi*(260*t+230*t*t))+.4*np.sin(2*np.pi*(520*t+460*t*t)))*np.sin(np.pi*t/d)*(.7+.3*np.sin(2*np.pi*14*t))
     raise SystemExit('suara tidak dikenal: '+n)
-KERAS={'langkah':.30,'gedebuk':.62,'koin':.26,'kilau':.2,'tuang':.2,'kentong':.4,'kasir':.3,'ngorok':.3,'ayam':.26,'gumam':.2,'tepuk':.24,'tulis':.11,'kertas':.24,'kring':.17,'wus':.3,'sedih':.2,'jrengjreng':.22,'tumbuh':.17,'tuangair':.28,'seruput':.34}
+KERAS={'sungai':.2,'langkah':.30,'gedebuk':.62,'koin':.26,'kilau':.2,'tuang':.2,'kentong':.4,'kasir':.3,'ngorok':.3,'ayam':.26,'gumam':.2,'tepuk':.24,'tulis':.11,'kertas':.24,'kring':.17,'wus':.3,'sedih':.2,'jrengjreng':.22,'tumbuh':.17,'tuangair':.28,'seruput':.34}
 vid,dj,out=sys.argv[1:4];S=json.load(open(dj));tot=sum(s[1] for s in S);N=int(tot*SR);L=np.zeros(N+3*SR);R=np.zeros(N+3*SR)
 def taruh(t,x,g,pan=0):
     i=int(t*SR);
