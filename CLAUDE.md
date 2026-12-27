@@ -104,5 +104,6 @@
 - `shots-8detik.js` = versi 8 detik satu adegan (`--file shots-8detik.js`), permintaan pemilik kanal. Narasi harus berekspresi: petunjuk gaya dan tanda ekspresi ditulis di naskah.
 - Tujuan uangnya: KEPERLUAN penyandang disabilitas (kursi roda, tongkat putih, kruk, alat bantu dengar), bukan sekadar uang diserahkan.
 - Versi 8 detik TANPA subtitle, caption, atau label di layar (permintaan pemilik kanal): `export const tanpaTeks=true`.
-- `shots-evolusi.js` = versi pilihan terbaru: evolusi beras -> sekarung -> uang -> amplop "Untuk Disabilitas" -> diterima, 11 detik, tanpa subtitle. Benda utama selalu di tengah layar; bentuk baru harus tampil jelas minimal 0,7 detik sebelum berubah lagi; asap tipis saja.
+- `shots-evolusi.js` = versi pilihan terbaru: evolusi beras -> sekarung -> uang -> amplop "Untuk Disabilitas" -> diserahkan langsung oleh pengurus, 16 detik, tanpa subtitle. Benda utama selalu di tengah layar; bentuk baru harus tampil jelas minimal 0,7 detik sebelum berubah lagi; asap tipis saja.
 - Bentuk pemberian = AMPLOP (permintaan pemilik kanal), bukan koin terbang. Penerima sudah memakai alat bantunya sejak awal. Benda yang masuk ke wadah dicek per gambar supaya tidak menembus panel depan.
+- Amplop diserahkan LANGSUNG dari tangan pengurus (Bu Rini) ke tangan penerima, tidak terbang (permintaan pemilik kanal). Saat serah terima: jarak 1,1 m, amplop di depan badan, kedua tangan memegang sebelum pengurus melepas. Tokoh berjalan utuh di layar, jangan dipindah diam-diam.
