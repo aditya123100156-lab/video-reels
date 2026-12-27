@@ -86,5 +86,8 @@
 - Kamera jangan lewat di x umbul-umbul (tiang di x = -28+9,6j) pada tinggi 3-5 m.
 - Orang yang disebut narasi harus ada di gambar.
 - 960x540 butuh sekitar 1 detik per gambar.
-- Video 004 tanpa penjelasan ayat atau Al-Qur'an (permintaan pemilik kanal). Kata "pahala" tetap dipakai sebagai gambaran.
+- Video 004 tanpa penjelasan ayat atau Al-Qur'an (permintaan pemilik kanal). Juga tanpa perumpamaan beras jadi pahala: berasnya dijual, uangnya diberikan ke penyandang disabilitas.
 - Video 004: di naskah dan layar jangan sebut "jimpitan" atau "Jawa" (permintaan pemilik kanal). Pakai "sedekah beras" dan "di kampung ini".
+- Video landscape: tutup dengan kalimat UTUH dan jeda sebentar. Kalimat menggantung (loop) hanya untuk video tegak Reels/Shorts.
+- Video ilustrasi cukup ±30 detik dan langsung ke inti (permintaan pemilik kanal). `shots.js` = versi pendek, `shots-panjang.js` = versi panjang.
+- Tanpa `waktu.json`, `shots.js` 004 memakai durasi shot apa adanya; kalau ada, mengikuti narasi.

@@ -103,7 +103,7 @@ while i*bt<tot:
     if i%4==0:taruh(i*bt,bilah(nt(mel[i%32]-5),2.4),.06,.2)
     if i%16==0:taruh(i*bt,bilah(55*1.32,3)*1.0,.12,0)
     i+=1
-X=np.stack([L,R],1)[:N];f=int(.05*SR);X[:f]*=np.linspace(0,1,f)[:,None];X[-f:]*=np.linspace(1,0,f)[:,None];X=np.tanh(X*1.5);X=X/np.abs(X).max()*.89
+X=np.stack([L,R],1)[:N];f=int(.05*SR);X[:f]*=np.linspace(0,1,f)[:,None];e=int(.7*SR);X[-e:]*=np.linspace(1,0,e)[:,None];X=np.tanh(X*1.5);X=X/np.abs(X).max()*.89
 w=wave.open('/tmp/suara.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((X*32767).astype('<i2').tobytes());w.close()
 nar=sys.argv[4:5];c=['ffmpeg','-y','-loglevel','error','-i',vid,'-i','/tmp/suara.wav']
 if nar:c+=['-i',nar[0],'-filter_complex','[2]aresample=44100,asplit[n][k];[1]volume=.75[e];[e][k]sidechaincompress=threshold=.05:ratio=4:release=250[d];[d][n]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.2[a]']
