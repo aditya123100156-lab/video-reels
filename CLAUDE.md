@@ -78,3 +78,11 @@
 - Lompatan pakai `lompat()` di `engine/stick.js` (ancang-ancang, ayunan tangan, kaki menekuk, mendarat meredam). Jangan pakai `sin` naik-turun: pemilik kanal bilang kaku.
 - Video 004 (`videos/004-segenggam-beras`): kampung malam, kaleng jimpitan, kursi roda, warung, dan aliran beras jadi koin ada di `sets.js`. Video 003 dihentikan sementara oleh pemilik kanal, jangan dihapus.
 - Tokoh difabel digambar sebagai orang yang mampu, bukan dikasihani. Kaki di pijakan, tangan memegang benda, wajah tidak tertutup benda.
+
+## Landscape dan kampung (video 004)
+- `export const layar='landscape'` di shots.js membuat gambar 16:9 (`--w 1920` = 1920x1080). Koordinat `hud` memakai 1920x1080.
+- Latar mengikuti tingkat detail video referensi: tekstur dinding, rumput berhelai, kerikil, pohon berdaun, langit berawan, bayangan matahari tegas. Semua ada di `engine/kampung.js` (`siang`, `pagi`, `sore`, `malam`). Jangan kembali ke latar polos.
+- Efek suara ditulis per shot di `sfx:[[detik,'nama',keras]]` dan `amb`, lalu `engine/suara.py VIDEO DURASI.json KELUAR [narasi.mp3]`.
+- Kamera jangan lewat di x umbul-umbul (tiang di x = -28+9,6j) pada tinggi 3-5 m.
+- Orang yang disebut narasi harus ada di gambar.
+- 960x540 butuh sekitar 1 detik per gambar.

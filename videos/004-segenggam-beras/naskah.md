@@ -1,31 +1,52 @@
-# 004: Segenggam Beras
+# 004: Segenggam Beras (landscape 16:9)
 
-Status: naskah dan contoh adegan inti (`shots.js`), menunggu persetujuan.
+Status: pratinjau dengan efek suara, menunggu persetujuan. Sekitar 80 detik.
 
 ## Naskah
-Segenggam beras ini bisa berubah jadi uang. Dan yang mengubahnya cuma kaleng bekas.
+Segenggam beras ini bisa berubah jadi uang, dan sampai ke tangan orang yang membutuhkan.
 
-Di banyak kampung di Jawa, namanya jimpitan. Tiap rumah menaruh sedikit beras di depan rumah, lalu malamnya diambil peronda. "Segenggam doang, buat apa?" kata Pak Joko.
+Namanya jimpitan. Di banyak kampung di Jawa, tiap rumah menaruh sedikit beras di kaleng, di depan rumahnya.
 
-Satu rumah, memang cuma segenggam. Sepuluh rumah, jadi sekantong. Satu kampung, jadi berkarung-karung. Berasnya dijual, uangnya dipakai buat warga.
+"Segenggam doang, buat apa?" kata Pak Joko.
 
-Malam ini, giliran Raka. Dia pakai kursi roda, dan kopi buatannya paling enak sekampung. Yang belum dia punya cuma modal.
+Malamnya, petugas ronda keliling kampung.
 
-Di Al-Qur'an, sedekah diibaratkan sebutir biji yang tumbuh jadi tujuh tangkai, dan tiap tangkai berisi seratus biji. Satu jadi tujuh ratus.
+Satu per satu, kalengnya dikosongkan ke karung.
 
-Bayangkan, tiap butir beras tadi berubah jadi pahala, dan pahalanya turun sebagai uang buat modal Raka.
+Kalau paginya kaleng masih penuh, ketahuan, rondanya ketiduran.
+
+Di pos ronda, berasnya ditimbang dan dicatat. Satu rumah cuma segenggam. Satu kampung, jadi sekarung.
+
+Berasnya lalu dijual ke toko. Di sinilah beras berubah jadi uang.
+
+Uangnya dipegang Bu Rini, bendahara RT. Dihitung, ditulis di buku, lalu disimpan di kas.
+
+Tiap bulan, semuanya dilaporkan di rapat warga. Di situ juga diputuskan, uangnya buat siapa.
+
+Bulan ini, buat Raka. Dia pakai kursi roda, kopinya paling enak sekampung, tapi belum punya modal.
+
+Besoknya, Pak RT dan Bu Rini mengantar uangnya sendiri, langsung ke tangan Raka.
+
+Di Al-Qur'an, sedekah diibaratkan sebutir biji yang tumbuh jadi tujuh tangkai, tiap tangkai seratus biji.
+
+Bayangkan, tiap butir beras tadi berubah jadi pahala, dan pahalanya sampai sebagai uang di tangan Raka.
 
 Warungnya buka. Pelanggan pertamanya? Pak Joko.
 
-Dan malam itu, kaleng yang paling penuh justru ada di depan warung Raka. Karena dia tahu, 
+Malamnya, ronda lewat lagi. Kaleng yang paling penuh, justru ada di depan warung Raka. Karena dia tahu,
 
-(menyambung ke: "segenggam beras ini bisa berubah jadi uang.")
+(Kalimat terakhir menyambung ke "segenggam beras ini bisa berubah jadi uang".)
+
+## Alur
+1 dikumpulkan peronda, 2 ditimbang dan dicatat, 3 dijual, 4 disimpan bendahara, 5 diputuskan di rapat, 6 diantar ke Raka.
 
 ## Sumber
-- Beras jimpitan dijual untuk keperluan desa: https://etheses.iainkediri.ac.id/14683/2/20105044_BAB%20I.pdf
-- Dipakai membantu warga yang memerlukan: https://www.goodnewsfromindonesia.id/2019/02/23/jimpitan
+- Peronda mengambil dari rumah ke rumah, beras utuh = ronda tidak jalan: https://jurnal.stkippgriponorogo.ac.id/index.php/DIWANGKARA/article/download/104/118
+- Dijual untuk keperluan desa: https://etheses.iainkediri.ac.id/14683/2/20105044_BAB%20I.pdf
+- Diserahkan ke bendahara, masuk kas warga, dipakai untuk santunan: https://etheses.iainkediri.ac.id/9039/2/931341715_bab1.pdf
+- Dilaporkan di rapat RT bulanan: https://mojok.co/liputan/harian/jimpitan-dicap-pungli-padahal-tabungan-sosial-warga/
 - Al-Baqarah 261: https://quran.nu.or.id/al-baqarah/261
 
 ## Catatan
-- Raka, Sari, dan Pak Joko rekaan. Pahala menjadi uang adalah perumpamaan, bukan ajaran harfiah: tulis di caption.
-- Raka digambarkan sebagai orang yang mampu dan punya usaha, bukan sosok yang dikasihani.
+- Tokoh dan kampung rekaan. Tiap kampung punya aturan sendiri; alur di video menggabungkan praktik beberapa kampung.
+- Pahala berbentuk uang = perumpamaan visual. Tulis di caption.

@@ -13,13 +13,14 @@ out=pathlib.Path(a.out).resolve();(out if a.mode=='stills' else out.parent).mkdi
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--no-sandbox'])
     g=b.new_page();g.on('console',lambda m:print('[js]',m.text[:400]) if m.type in('error','warning') and 'GPU stall' not in m.text else None);g.on('pageerror',lambda e:print('[err]',str(e)[:600]))
-    g.goto(f'http://127.0.0.1:{srv.server_port}/engine/index.html?w={a.w}&ms={a.ms}&video=/{a.video.strip("/")}&file={a.file}&gaya={a.gaya}')
+    ls=int("layar='landscape'" in (ROOT/a.video/a.file).read_text())
+    g.goto(f'http://127.0.0.1:{srv.server_port}/engine/index.html?w={a.w}&ms={a.ms}&video=/{a.video.strip("/")}&file={a.file}&gaya={a.gaya}&ls={ls}')
     g.wait_for_function('window.READY||window.ERR',timeout=180000)
     if g.evaluate('window.ERR||null'):sys.exit(g.evaluate('window.ERR'))
     S=g.evaluate('SHOTS');ids=[int(x) for x in a.shots.split(',')] if a.shots else range(len(S))
     print('total',round(sum(s['dur'] for s in S),2),'s',len(S),'shot')
     if a.mode=='video':
-        import json;(out.parent/(out.stem+'_durasi.json')).write_text(json.dumps([[s['id'],round(s['dur']*30)/30,s['say']] for s in S],ensure_ascii=False,indent=0))
+        import json;(out.parent/(out.stem+'_durasi.json')).write_text(json.dumps([[s['id'],round(s['dur']*30)/30,s['say'],s['base'],s['sfx'],s['amb']] for s in S],ensure_ascii=False,indent=0))
     grab=lambda i,t:base64.b64decode(g.evaluate('([i,t])=>frame(i,t)',[i,t]).split(',')[1])
     if a.mode=='stills':
         for i in ids:
