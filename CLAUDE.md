@@ -127,3 +127,4 @@ Enam teknik ini wajib dipasang di setiap video baru, tanpa perlu diminta lagi: n
 - Narasi: dibuat lewat connector ElevenLabs (`creative_generate_speech`, model `eleven_v4`, suara Reyy `wMKUNhmaI6q0edIyjs4l`), petunjuk emosi dalam [kurung], `[pause]` antarkalimat. Status hasilnya memberi waktu tiap kata. Shell tidak bisa mengunduh dari ElevenLabs, jadi pemilik kanal yang mengirim MP3-nya.
 - `videos/005.../pasang_narasi.py NARASI.mp3 KELUAR.wav` menaruh tiap kalimat di adegannya dan menulis `waktu.json`; adegan yang tidak berubah panjang tidak perlu digambar ulang. Buat narasi SEBELUM render supaya cukup sekali render.
 - Jangan menunggu proses dengan `pgrep -f` memakai kata yang juga ada di perintah penunggunya sendiri.
+- Render cuma memakai satu inti prosesor. Jalankan DUA proses sekaligus dengan `--shots` berbeda dan `--out` berbeda, lalu gabungkan bagiannya; waktunya jadi separuh. Ukuran final yang disetujui: 720x1280 24 fps (`--w 720 --crf 16`).
