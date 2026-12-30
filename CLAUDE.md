@@ -112,3 +112,16 @@ Enam teknik ini wajib dipasang di setiap video baru, tanpa perlu diminta lagi: n
 - `shots-evolusi.js` = versi pilihan terbaru: evolusi beras -> sekarung -> uang -> amplop "Untuk Disabilitas" -> diserahkan langsung oleh pengurus, 16 detik, tanpa subtitle. Benda utama selalu di tengah layar; bentuk baru harus tampil jelas minimal 0,7 detik sebelum berubah lagi; asap tipis saja.
 - Bentuk pemberian = AMPLOP (permintaan pemilik kanal), bukan koin terbang. Penerima sudah memakai alat bantunya sejak awal. Benda yang masuk ke wadah dicek per gambar supaya tidak menembus panel depan.
 - Amplop diserahkan LANGSUNG dari tangan pengurus (Bu Rini) ke tangan penerima, tidak terbang (permintaan pemilik kanal). Saat serah terima: jarak 1,1 m, amplop di depan badan, kedua tangan memegang sebelum pengurus melepas. Tokoh berjalan utuh di layar, jangan dipindah diam-diam.
+
+## Gaya sinema (video 005 dan seterusnya, meniru gaya 3 video referensi pemilik kanal)
+- Tokoh: `engine/toon.js`. Kepala bulat putih gading, mata titik, rambut gelap mengilap, lengan & tangan hitam, garis hitam `GARIS=.0185` dengan pinggiran cahaya (`rim`) seperti stiker. Tokoh, baju, dan cerita dibuat sendiri; jangan pakai tokoh, merek, atau naskah dari video referensi.
+- Kamera: `look.dof={f:jarak,a:kuat}` latar kabur, `look.gerak` kabur gerak, `look.zoom` saat benturan. Kamera rendah, ngebut lalu mengerem. Subjek jauh (monster gunung): `a` 3-5 supaya tidak ikut kabur.
+- Suasana: `kampung(c,'emas'|'gelap'|'hujan'|'malam'|'sore')`, bisa berubah di tengah shot dengan `D.ubah('gelap',k)`. Hari terang = keemasan, tegang = biru gelap, haru = kembali emas.
+- Potongan 1-3 detik. Teks satu kata (`gayaTeks='sinema'`, `satuKata()`), Poppins putih garis hitam; kalau menutupi wajah geser dengan `ty`.
+- Pola cerita: aturan dunia yang aneh -> tiga contoh makin besar -> tokoh yang merasa aman -> ancaman terbesar + satu pertanyaan (label terbalik) -> semua jawaban salah -> balik arah -> jawaban yang sudah punya petunjuk sejak awal -> penutup utuh.
+- Benda yang ditanya harus kelihatan sejak awal (label "?") dan baru dijawab menjelang akhir.
+- Tangan di dekat kepala: pakai `front:[0,0]` supaya wajah tidak tertutup.
+- Monster: `engine/monster.js` (badan nota). Skala .05 = kucing, .6 = rumah, 6 = gunung. Efek: `engine/efek.js`.
+- Suara: `engine/suara_sinema.py VIDEO DURASI.json KELUAR [narasi.mp3]`, musik tegang lalu hangat, hening sebelum benturan besar.
+- 540x960 sekitar 2,3 detik per gambar. Di x tertentu ada tiang (listrik: -31, -10.2, 10.4, 31.6; umbul-umbul: -28+9.6j di z .2 dan +4 di z 5.4), cek supaya tidak menutupi tokoh.
+
