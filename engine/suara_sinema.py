@@ -68,7 +68,7 @@ def F(n):
     if n=='kenang':d=1.5;t=T(d);return nrm(sum(np.sin(pi2*f*t+i)*np.exp(-t*2.2) for i,f in enumerate((880,1108.7,1318.5,1760))))*np.minimum(1,t/.02)
     if n in('hening','tenang'):return np.zeros(int(.1*SR))
     raise SystemExit('suara tidak dikenal: '+n)
-KERAS={'hantam':.78,'raksasa':.62,'geram':.42,'raung':.6,'petir':.55,'riser':.32,'wus':.3,'angin':.2,'cap':.62,'langkah':.2,'langkahlari':.2,'gedebuk':.5,'detak':.62,'pop':.34,'puf':.3,'notif':.16,'ngeong':.2,'seruput':.2,'ayam':.13,'koin':.18,'jatuhkecil':.3,'kilau':.13,'lonceng':.24,'derit':.09,'bayi':.09,'kenang':.12}
+KERAS={'hantam':.78,'raksasa':.62,'geram':.42,'raung':.6,'petir':.55,'riser':.22,'wus':.3,'angin':.2,'cap':.42,'langkah':.2,'langkahlari':.2,'gedebuk':.5,'detak':.5,'pop':.34,'puf':.3,'notif':.16,'ngeong':.2,'seruput':.2,'ayam':.13,'koin':.18,'jatuhkecil':.3,'kilau':.13,'lonceng':.24,'derit':.09,'bayi':.09,'kenang':.12}
 vid,dj,out=sys.argv[1:4];S=json.load(open(dj));tot=sum(s[1] for s in S);N=int(tot*SR);E=2*SR;fx=np.zeros((2,N+4*SR));mu=np.zeros((2,N+4*SR));am=np.zeros((2,N+4*SR))
 def taruh(b,t,x,g,pan=0.):
     i=int(max(0,t)*SR);n=min(len(x),b.shape[1]-i)
@@ -144,6 +144,6 @@ i0=int(A['buka2'][0]*SR);i1=int((A['buka2'][1]+.3)*SR);sn[i0:i1]*=.25
 X=(mu*sn*1.15+am*(.5+.5*sn)+fx)[:,:N].T;e=int(.5*SR);X[-e:]*=np.linspace(1,0,e)[:,None];X=np.tanh(X*2.3);X=X/np.abs(X).max()*.92
 w=wave.open('/tmp/suara.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((X*32767).astype('<i2').tobytes());w.close()
 nar=sys.argv[4:5];c=['ffmpeg','-y','-loglevel','error','-i',vid,'-i','/tmp/suara.wav']
-if nar:c+=['-i',nar[0],'-filter_complex','[2]aresample=44100,asplit[n][k];[1]volume=.8[e];[e][k]sidechaincompress=threshold=.04:ratio=5:release=220[d];[d][n]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.2[a]']
+if nar:c+=['-i',nar[0],'-filter_complex','[2]aresample=44100,highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=6:release=120:makeup=2,loudnorm=I=-15:TP=-2:LRA=9,aresample=44100,asplit[n][k];[1]volume=.5[e];[e][k]sidechaincompress=threshold=.02:ratio=9:attack=8:release=260[d];[d][n]amix=inputs=2:normalize=0,alimiter=limit=.89,aresample=44100[a]']
 else:c+=['-filter_complex','[1]loudnorm=I=-15:TP=-1.3:LRA=13[a]']
 subprocess.run(c+['-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','192k','-ar','44100','-movflags','+faststart',out],check=True)

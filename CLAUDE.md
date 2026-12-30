@@ -124,4 +124,6 @@ Enam teknik ini wajib dipasang di setiap video baru, tanpa perlu diminta lagi: n
 - Monster: `engine/monster.js` (badan nota). Skala .05 = kucing, .6 = rumah, 6 = gunung. Efek: `engine/efek.js`.
 - Suara: `engine/suara_sinema.py VIDEO DURASI.json KELUAR [narasi.mp3]`, musik tegang lalu hangat, hening sebelum benturan besar.
 - 540x960 sekitar 2,3 detik per gambar. Di x tertentu ada tiang (listrik: -31, -10.2, 10.4, 31.6; umbul-umbul: -28+9.6j di z .2 dan +4 di z 5.4), cek supaya tidak menutupi tokoh.
-
+- Narasi: dibuat lewat connector ElevenLabs (`creative_generate_speech`, model `eleven_v4`, suara Reyy `wMKUNhmaI6q0edIyjs4l`), petunjuk emosi dalam [kurung], `[pause]` antarkalimat. Status hasilnya memberi waktu tiap kata. Shell tidak bisa mengunduh dari ElevenLabs, jadi pemilik kanal yang mengirim MP3-nya.
+- `videos/005.../pasang_narasi.py NARASI.mp3 KELUAR.wav` menaruh tiap kalimat di adegannya dan menulis `waktu.json`; adegan yang tidak berubah panjang tidak perlu digambar ulang. Buat narasi SEBELUM render supaya cukup sekali render.
+- Jangan menunggu proses dengan `pgrep -f` memakai kata yang juga ada di perintah penunggunya sendiri.
