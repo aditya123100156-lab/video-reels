@@ -131,3 +131,13 @@ Enam teknik ini wajib dipasang di setiap video baru, tanpa perlu diminta lagi: n
 
 ## Foto profil
 - `videos/_profil/shots.js`: tokoh utama setengah badan, latar kampung 3D yang diburamkan (permintaan pemilik kanal, bukan latar polos). Latar harus tetap terbaca sebagai kampung: langit, atap, pohon kelapa; buram secukupnya (`a:22,m:12`). Render `--w 1080`, potong persegi di tengah, cek sebagai lingkaran di 110 dan 44 px.
+
+## Video 006 (Tiap Bohong, Rumahmu Tenggelam)
+- `LAHAN` di `engine/kampung.js`: `kosong` = lahan tanpa rumah bawaan, `dalam(i,baris)` = rumah latar tenggelam berapa meter. Diatur SEBELUM `kampung()` pertama (lihat `set.js`).
+- `set.js`: `rumahTurun()` (rumah yang bisa amblas), `gundukTanah()`, `lubangAtap()`, `sandal()` 3D, `ruangan()` (dalam rumah bawah tanah: dinding penuh tulisan, sinar dari lubang), foto, bungkus nasi, tas, amplop.
+- Lengan terangkat: `bL:1, bR:-1` supaya siku ke luar dan tidak menutupi wajah. Tangan turun: `bL:-1, bR:1`.
+- `K2:[[detik, jalur]]` = potongan kamera di dalam satu shot.
+- Close-up tokoh berdiri: `px` di atas 650 harus disertai `dasar`, kalau tidak rambutnya terpotong rata.
+- Musik per video ditulis di `musik.json`, dipakai lewat `engine/suara_sinema.py ... --musik musik.json`. Suara baru: amblas, krek, genteng, kruk, kertas, bisik.
+- Kejutan cerita jangan mengulang video sebelumnya (005 = Ibu, 006 = Bapak).
+- Narasi memakai kredit ElevenLabs pemilik kanal: kirim naskah dan pratinjau dulu, sebutkan biayanya, buat setelah disetujui.
