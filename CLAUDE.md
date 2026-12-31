@@ -141,3 +141,8 @@ Enam teknik ini wajib dipasang di setiap video baru, tanpa perlu diminta lagi: n
 - Musik per video ditulis di `musik.json`, dipakai lewat `engine/suara_sinema.py ... --musik musik.json`. Suara baru: amblas, krek, genteng, kruk, kertas, bisik.
 - Kejutan cerita jangan mengulang video sebelumnya (005 = Ibu, 006 = Bapak).
 - Narasi memakai kredit ElevenLabs pemilik kanal: kirim naskah dan pratinjau dulu, sebutkan biayanya, buat setelah disetujui.
+
+## Fokus dan blur (permintaan pemilik kanal: blur jangan mengganggu)
+- Jangan menebak jarak fokus. Di video 006 fokusnya otomatis: semua tokoh (`c.tokoh`) dan titik `tajam:[[x,y,z]]` per adegan selalu tajam (`look.dof={f,f2,a:9,m:6.5,md:5}`), hanya latar jauh yang kabur tipis. Tokoh pinggir yang boleh kabur ditandai `latar=1`.
+- Petunjuk cerita (sandal, atap, tulisan dinding) harus selalu masuk `tajam`.
+- Kabur gerak kamera `gerak` paling besar .22 dan tidak mengenai zona tajam.

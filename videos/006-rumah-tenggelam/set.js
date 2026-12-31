@@ -14,7 +14,7 @@ export const TOKOH={...T5,
  BAPAK:{hair:'#a9a6b2',style:'klimis',kumis:'#a9a6b2',alis:'#8f8c9a',top:'#7fa27a',top2:'#7fa27a',celana:'#6b5a4c',sandal:BIRU,baju:kemejaTambal('#95b58e','#c98f5a'),h:.98},
  BAPAKMUDA:{hair:'#2a2028',style:'klimis',kumis:'#2a2028',top:'#5f9a62',top2:'#5f9a62',celana:'#5d4c40',sandal:BIRU,baju:kemejaTambal('#78b07a','#c98f5a'),h:1.02},
  REMAJA:{...T5.AKU,celana:'#5d6f9a',top:'#fbf8f0',sepatu:'#ffffff',sandal:undefined,baju:BAJU.sekolah('#4a6aa8'),h:.86,kep:1.05}};
-export const orang=(c,k,x,z,r={},y=.04)=>{const s=new Toon({...TOKOH[k],...r});s.group.position.set(x,y,z);c.add(s.group);return s};
+export const orang=(c,k,x,z,r={},y=.04)=>{const s=new Toon({...TOKOH[k],...r});s.group.position.set(x,y,z);c.add(s.group);(c.tokoh||(c.tokoh=[])).push(s);return s};
 /* ---- rumah yang bisa turun ---- */
 const RUMAH={RINI:[7.6,'#e9a99a',{detail:1,kaki:'#8f4f56',kayu:'#4f7f86'}],SARI:[7.6,'#f2d58c',{detail:1,kaki:'#b0664a'}],JOKO:[8,'#a9c3e6',{detail:1,kaki:'#50689a',kayu:'#c98f4a'}],BAPAK:[7.6,'#8fc4b8',{detail:1,kaki:'#4f7f86',kayu:'#a5683f',atap:'#ad4f3a'}]};
 export function rumahTurun(c,k,x,z=-6){const G=new THREE.Group(),B=new Batch(),[w,cl,o]=RUMAH[k];B.add(rumah(w,cl,o));B.out(G);G.traverse(q=>{if(q.geometry)q.geometry.keep=false});G.position.set(x,0,z);c.add(G);return{G,w,dalam(d,mr=0,mx=0){G.position.y=-d;G.rotation.z=mr;G.rotation.x=mx;return this}}}
