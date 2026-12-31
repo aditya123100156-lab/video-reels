@@ -66,9 +66,29 @@ def F(n):
         for p,d in((0,.5),(.62,.55)):t=T(d);f=np.interp(t,[0,.12,d],[420,560,400])*(1+.02*np.sin(pi2*7*t));ph=pi2*np.cumsum(f)/SR;x=sum(np.sin(k*ph)/k for k in range(1,7))*np.sin(np.pi*t/d)**.6;i=int(p*SR);o[i:i+len(x)]+=x
         return nrm(bp(o,350,3500))
     if n=='kenang':d=1.5;t=T(d);return nrm(sum(np.sin(pi2*f*t+i)*np.exp(-t*2.2) for i,f in enumerate((880,1108.7,1318.5,1760))))*np.minimum(1,t/.02)
+    if n=='amblas': # rumah turun: tanah berderak + dentum pendek
+        d=.95;t=T(d);x=1.1*sapu(88,38,d,.5)*np.exp(-t*7)+.5*bp(nz(d),90,900)*np.exp(-t*8)
+        for _ in range(34):
+            i=int(rs.uniform(0,.6)**1.4*SR);y=bp(nz(.03),700,4200)*np.exp(-T(.03)*150)*rs.uniform(.1,.55);x[i:i+len(y)]+=y[:len(x)-i]
+        return nrm(np.tanh(x*1.4))
+    if n=='krek':d=.55;t=T(d);f=np.interp(t,[0,.2,.4,d],[150,240,180,120]);x=np.sign(np.sin(pi2*np.cumsum(f)/SR))*(np.sin(pi2*np.cumsum(f*.13+9)/SR)>.1);return nrm(bp(x+.4*nz(d),300,2600))*np.sin(np.pi*t/d)**.7
+    if n=='genteng':
+        o=np.zeros(int(1.3*SR))
+        for _ in range(11):f=rs.uniform(620,1500);x=nada(f,.16,(1,.6,.35),38)+.5*bp(nz(.16),1500,7000)*np.exp(-T(.16)*70);i=int(rs.uniform(0,1.0)*SR);o[i:i+len(x)]+=x*rs.uniform(.3,1)
+        return nrm(o)
+    if n=='kruk': # perut lapar
+        d=1.05;t=T(d);f=np.interp(t,[0,.25,.45,.8,d],[95,150,105,170,90])*(1+.12*np.sin(pi2*13*t));ph=pi2*np.cumsum(f)/SR;x=sum(np.sin(k*ph)/k**1.1 for k in range(1,9))*(.5+.5*np.sin(pi2*(17+9*t)*t));return nrm(bp(x,80,1200))*np.sin(np.pi*t/d)**.6
+    if n=='kertas':
+        d=.6;x=np.zeros(int(d*SR))
+        for _ in range(26):i=int(rs.uniform(0,.52)*SR);y=bp(nz(.05),1800,9000)*np.exp(-T(.05)*90)*rs.uniform(.2,1);x[i:i+len(y)]+=y
+        return nrm(x)
+    if n=='bisik':
+        d=1.1;t=T(d);x=bp(nz(d),1500,6500)*np.clip(np.sin(pi2*5.3*t+1)+.4*np.sin(pi2*8.9*t),0,1);return nrm(x)*np.sin(np.pi*t/d)**.5
     if n in('hening','tenang'):return np.zeros(int(.1*SR))
     raise SystemExit('suara tidak dikenal: '+n)
-KERAS={'hantam':.78,'raksasa':.62,'geram':.42,'raung':.6,'petir':.55,'riser':.22,'wus':.3,'angin':.2,'cap':.42,'langkah':.2,'langkahlari':.2,'gedebuk':.5,'detak':.5,'pop':.34,'puf':.3,'notif':.16,'ngeong':.2,'seruput':.2,'ayam':.13,'koin':.18,'jatuhkecil':.3,'kilau':.13,'lonceng':.24,'derit':.09,'bayi':.09,'kenang':.12}
+KERAS={'amblas':.62,'krek':.16,'genteng':.26,'kruk':.36,'kertas':.12,'bisik':.07,'hantam':.78,'raksasa':.62,'geram':.42,'raung':.6,'petir':.55,'riser':.22,'wus':.3,'angin':.2,'cap':.42,'langkah':.2,'langkahlari':.2,'gedebuk':.5,'detak':.5,'pop':.34,'puf':.3,'notif':.16,'ngeong':.2,'seruput':.2,'ayam':.13,'koin':.18,'jatuhkecil':.3,'kilau':.13,'lonceng':.24,'derit':.09,'bayi':.09,'kenang':.12}
+MUS=None
+if '--musik' in sys.argv:i=sys.argv.index('--musik');MUS=json.load(open(sys.argv[i+1]));del sys.argv[i:i+2]
 vid,dj,out=sys.argv[1:4];S=json.load(open(dj));tot=sum(s[1] for s in S);N=int(tot*SR);E=2*SR;fx=np.zeros((2,N+4*SR));mu=np.zeros((2,N+4*SR));am=np.zeros((2,N+4*SR))
 def taruh(b,t,x,g,pan=0.):
     i=int(max(0,t)*SR);n=min(len(x),b.shape[1]-i)
@@ -123,24 +143,41 @@ def petik(a,b):
         if i%6==0:taruh(mu,u,nada(hz(m-12),.8,(1,.4,.1),5),.20)
         if i%3==0:taruh(mu,u,bp(nz(.05),3000,9000)*np.exp(-T(.05)*90),.018)
         u+=h;i+=1
-tegang(0,A['raung'][1],1,1.15);petik(A['kucing'][0],A['pinjol'][0]);tegang(A['pinjol'][0]+.1,A['pinjol'][1],.35,.9,(33,33,36,32));petik(A['aku'][0],A['sombong'][1]);petik(A['gelap'][0],A['gelap'][0]+1.1)
-taruh(mu,A['gunung'][0],pad(hz(26),3.6)+.7*pad(hz(33),3.6),.13);[taruh(mu,A['gunung'][0]+1.33,pad(hz(m),2.6),.075,p) for m,p in((38,0),(41,-.5),(45,.5),(50,0),(53,.3))]
-tegang(A['ikut'][0],A['buntu'][0],.85,1.35);taruh(mu,A['turun'][0],pad(hz(29),2.3)+.8*pad(hz(30),2.3),.10)
 # hangat: melodi sendiri, D mayor, pelan
-a=A['payung'][0]+.5;b=tot;ak=[(50,57,62,66),(47,54,59,62),(43,50,55,59),(45,52,57,61)];mel=[(0,78),(1.5,76),(2,74),(3,69), (4,71),(5.5,74),(6,73),(7,74), (8,71),(9.5,69),(10,71),(11,74), (12,73),(13,76),(14,69), (16,78),(17.5,81),(18,78),(19,76), (20,74),(21.5,71),(22,74),(23,78), (24,79),(25.5,78),(26,76),(27,74), (28,76),(30,73), (32,78),(33.5,76),(34,74),(35,69),(36,71),(37.5,74),(38,78),(39,81),(40,79),(41.5,78),(42,76),(43,74),(44,73),(45,76),(46,74)]
-q=.62;i=0
-while a+i*4*q<b:
-    c=ak[i%4];u=a+i*4*q;k=min(1,.55+.12*i)
-    [taruh(mu,u,pad(hz(m),4*q+.7),.034*k,p) for m,p in zip(c[1:],(-.5,.5,0))];taruh(mu,u,pad(hz(c[0]-12),4*q+.6),.055*k)
-    for j,m in enumerate((c[0],c[1],c[2],c[3],c[2],c[1],c[2],c[3])):taruh(mu,u+j*q/2,piano(hz(m),1.8),.045*k,-.3+.08*j)
-    i+=1
-for p,m in mel:
-    if a+p*q<b-1.2:taruh(mu,a+p*q,piano(hz(m),2.6),.085,.1)
-taruh(mu,b-1.7,sum(piano(hz(m),3) for m in(50,57,62,66,74)),.07)
-# hening sesaat sebelum benturan besar & saat layar gelap
+def hangat(a,b):
+    ak=[(50,57,62,66),(47,54,59,62),(43,50,55,59),(45,52,57,61)];mel=[(0,78),(1.5,76),(2,74),(3,69), (4,71),(5.5,74),(6,73),(7,74), (8,71),(9.5,69),(10,71),(11,74), (12,73),(13,76),(14,69), (16,78),(17.5,81),(18,78),(19,76), (20,74),(21.5,71),(22,74),(23,78), (24,79),(25.5,78),(26,76),(27,74), (28,76),(30,73), (32,78),(33.5,76),(34,74),(35,69),(36,71),(37.5,74),(38,78),(39,81),(40,79),(41.5,78),(42,76),(43,74),(44,73),(45,76),(46,74)]
+    q=.62;i=0
+    while a+i*4*q<b:
+        c=ak[i%4];u=a+i*4*q;k=min(1,.55+.12*i)
+        [taruh(mu,u,pad(hz(m),4*q+.7),.034*k,p) for m,p in zip(c[1:],(-.5,.5,0))];taruh(mu,u,pad(hz(c[0]-12),4*q+.6),.055*k)
+        for j,m in enumerate((c[0],c[1],c[2],c[3],c[2],c[1],c[2],c[3])):taruh(mu,u+j*q/2,piano(hz(m),1.8),.045*k,-.3+.08*j)
+        i+=1
+    for p,m in mel:
+        if a+p*q<b-1.2:taruh(mu,a+p*q,piano(hz(m),2.6),.085,.1)
+    taruh(mu,b-1.7,sum(piano(hz(m),3) for m in(50,57,62,66,74)),.07)
 sn=np.ones(N+4*SR)
-for x,w in((A['gunung'][0]+1.33,.16),(A['turun'][1]-.05,.5)):i0=int((x-w)*SR);sn[i0:int(x*SR)]*=np.linspace(1,.05,int(x*SR)-i0)
-i0=int(A['buka2'][0]*SR);i1=int((A['buka2'][1]+.3)*SR);sn[i0:i1]*=.25
+def hening(x,w,k=.05):i0=int(max(0,x-w)*SR);sn[i0:int(x*SR)]*=np.linspace(1,k,int(x*SR)-i0)
+def redup(a,b,k):sn[int(a*SR):int(b*SR)]*=k
+def dengung(a,d,g=.11):taruh(mu,a,pad(hz(29),d)+.8*pad(hz(30),d)+.4*pad(hz(41),d),g)
+def tetes(a,b): # piano jarang untuk rahasia yang mulai terbuka
+    P=[62,69,74,66,71,78,64,69];u=a;i=0
+    while u<b-.1:taruh(mu,u,piano(hz(P[i%8]),2.4),.075,.3 if i%2 else -.3);u+=.52;i+=1
+if MUS is None: # susunan asli video 005
+    tegang(0,A['raung'][1],1,1.15);petik(A['kucing'][0],A['pinjol'][0]);tegang(A['pinjol'][0]+.1,A['pinjol'][1],.35,.9,(33,33,36,32));petik(A['aku'][0],A['sombong'][1]);petik(A['gelap'][0],A['gelap'][0]+1.1)
+    taruh(mu,A['gunung'][0],pad(hz(26),3.6)+.7*pad(hz(33),3.6),.13);[taruh(mu,A['gunung'][0]+1.33,pad(hz(m),2.6),.075,p) for m,p in((38,0),(41,-.5),(45,.5),(50,0),(53,.3))]
+    tegang(A['ikut'][0],A['buntu'][0],.85,1.35);taruh(mu,A['turun'][0],pad(hz(29),2.3)+.8*pad(hz(30),2.3),.10)
+    hangat(A['payung'][0]+.5,tot)
+    hening(A['gunung'][0]+1.33,.16);hening(A['turun'][1]-.05,.5);redup(A['buka2'][0],A['buka2'][1]+.3,.25)
+else: # musik.json: [jenis, adegan awal, geser, adegan akhir, geser, angka lain...]; adegan akhir = akhir adegan itu
+    for m in MUS:
+        a=A[m[1]][0]+m[2];b=A[m[3]][1]+m[4];x=m[5:]
+        if m[0]=='tegang':tegang(a,b,*x)
+        elif m[0]=='petik':petik(a,b)
+        elif m[0]=='hangat':hangat(a,b)
+        elif m[0]=='dengung':dengung(a,b-a,*x)
+        elif m[0]=='tetes':tetes(a,b)
+        elif m[0]=='hening':hening(b,b-a)
+        elif m[0]=='redup':redup(a,b,*x)
 X=(mu*sn*1.15+am*(.5+.5*sn)+fx)[:,:N].T;e=int(.5*SR);X[-e:]*=np.linspace(1,0,e)[:,None];X=np.tanh(X*2.3);X=X/np.abs(X).max()*.92
 w=wave.open('/tmp/suara.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((X*32767).astype('<i2').tobytes());w.close()
 nar=sys.argv[4:5];c=['ffmpeg','-y','-loglevel','error','-i',vid,'-i','/tmp/suara.wav']
