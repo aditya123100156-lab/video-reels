@@ -128,3 +128,6 @@ Enam teknik ini wajib dipasang di setiap video baru, tanpa perlu diminta lagi: n
 - `videos/005.../pasang_narasi.py NARASI.mp3 KELUAR.wav` menaruh tiap kalimat di adegannya dan menulis `waktu.json`; adegan yang tidak berubah panjang tidak perlu digambar ulang. Buat narasi SEBELUM render supaya cukup sekali render.
 - Jangan menunggu proses dengan `pgrep -f` memakai kata yang juga ada di perintah penunggunya sendiri.
 - Render cuma memakai satu inti prosesor. Jalankan DUA proses sekaligus dengan `--shots` berbeda dan `--out` berbeda, lalu gabungkan bagiannya; waktunya jadi separuh. Ukuran final yang disetujui: 720x1280 24 fps (`--w 720 --crf 16`).
+
+## Foto profil
+- `videos/_profil/shots.js`: tokoh utama setengah badan, latar kampung 3D yang diburamkan (permintaan pemilik kanal, bukan latar polos). Latar harus tetap terbaca sebagai kampung: langit, atap, pohon kelapa; buram secukupnya (`a:22,m:12`). Render `--w 1080`, potong persegi di tengah, cek sebagai lingkaran di 110 dan 44 px.
