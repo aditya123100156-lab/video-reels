@@ -12,7 +12,8 @@ const DINGIN=new THREE.Color('#5d6cc0'),HANGAT=new THREE.Color('#fff6e6');
 const buat=()=>{const c=document.createElement('canvas');c.width=CW;c.height=CH;return c};
 const sil=buat(),silg=sil.getContext('2d');
 export class Toon{
-  constructor(o={}){this.o=Object.assign({hair:'#2b1f22',style:'acak',top:'#d9483b',topi:'#d8402f',celana:'#3d4a6b',sepatu:'#e9e4da',h:1,w:1,rim:'#fff3d6',rimK:.02,arah:1,px:560},o);this.PX=this.o.px;this.OY=CH-30;
+  constructor(o={}){this.o=Object.assign({hair:'#2b1f22',style:'acak',top:'#d9483b',topi:'#d8402f',celana:'#3d4a6b',sepatu:'#e9e4da',h:1,w:1,rim:'#fff3d6',rimK:.02,arah:1,px:560},o);this.PX=this.o.px;this.OY=CH-30+(this.o.dasar||0)*this.PX; // dasar: potong bagian bawah (m) untuk close-up tajam
+    
     this.a=buat();this.g=this.a.getContext('2d');this.c=buat();this.cg=this.c.getContext('2d');const t=this.t=new THREE.CanvasTexture(this.c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
     this.group=new THREE.Group();const m=this.m=new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.4,side:2,fog:true});const g=new THREE.PlaneGeometry(CW/this.PX,CH/this.PX);g.translate(0,(this.OY-CH/2)/this.PX,0);this.mesh=new THREE.Mesh(g,m);this.mesh.castShadow=true;this.group.add(this.mesh);this.pose({})}
   lit(k,warna){this.m.color.copy(DINGIN).lerp(HANGAT,k);if(warna)this.m.color.multiply(new THREE.Color(warna));return this}
@@ -40,7 +41,7 @@ export class Toon{
     // badan
     const by=hip-.035,ty=hip+bh,tx=cx(ty),bx=H0,w0=bw*(o.rok?1.32:1.0)/Math.sqrt(sq),w1=bw*.86/Math.sqrt(sq),bw2=o.rok?by-.26*o.rok:by;const badan=()=>{g.beginPath();g.moveTo(X(bx-w0),Y(bw2+.03));g.quadraticCurveTo(X(bx-w0),Y(bw2),X(bx-w0+.03),Y(bw2));g.lineTo(X(bx+w0-.03),Y(bw2));g.quadraticCurveTo(X(bx+w0),Y(bw2),X(bx+w0),Y(bw2+.03));g.bezierCurveTo(X(bx+w0*.98+(o.perut||0)*1.25),Y(by+.12),X(tx+w1*1.12+(o.perut||0)*.8),Y(ty-.16),X(tx+w1),Y(ty-.03));g.quadraticCurveTo(X(tx+w1*.7),Y(ty+.03),X(tx),Y(ty+.03));g.quadraticCurveTo(X(tx-w1*.7),Y(ty+.03),X(tx-w1),Y(ty-.03));g.bezierCurveTo(X(tx-w1*1.12),Y(ty-.14),X(bx-w0*.98),Y(by+.18),X(bx-w0),Y(bw2+.03));g.closePath()};
     badan();g.fillStyle=o.top;g.fill();g.save();g.clip();const B={by:bw2,ty,bw,tx,bx,T,back:p.back,lw,hip};if(o.baju)o.baju(g,X,Y,S,B);
-    g.strokeStyle='rgba(30,18,50,.4)';g.lineWidth=lw*.55;for(const[a,b,c,d,e,f]of[[-w0,by+.12,-w0+.05,by+.1,-w0+.085,by+.13],[w0,by+.17,w0-.05,by+.13,w0-.09,by+.15],[tx+w1,ty-.13,tx+w1-.05,ty-.15,tx+w1-.07,ty-.2]]){g.beginPath();g.moveTo(X(a),Y(b));g.quadraticCurveTo(X(c),Y(d),X(e),Y(f));g.stroke()}g.restore();badan();g.strokeStyle=INK;g.lineWidth=lw;g.stroke();
+    g.strokeStyle='rgba(30,18,50,.4)';g.lineWidth=lw*.55;for(const[a,b,c,d,e,f]of o.lipat===false?[]:[[-w0,by+.12,-w0+.05,by+.1,-w0+.085,by+.13],[w0,by+.17,w0-.05,by+.13,w0-.09,by+.15],[tx+w1,ty-.13,tx+w1-.05,ty-.15,tx+w1-.07,ty-.2]]){g.beginPath();g.moveTo(X(a),Y(b));g.quadraticCurveTo(X(c),Y(d),X(e),Y(f));g.stroke()}g.restore();badan();g.strokeStyle=INK;g.lineWidth=lw;g.stroke();
     // kepala
     const HX=tx+(hd.dx||0)+lean*.1,HY=ty+.225*(o.kep||1)+(hd.dy||0);if(dep[0]===2)lengan(0);if(dep[1]===2)lengan(1);
     g.save();g.translate(X(HX),Y(HY-.2));g.rotate(-(hd.tilt||0)-lean*.3);g.translate(0,Y(.2));g.scale(hd.s||1,hd.s||1);this.kepala(g,S*(o.kep||1),p,T,lw);g.restore();
